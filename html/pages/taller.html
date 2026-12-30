@@ -106,12 +106,49 @@
                 <div class="tools-grid" id="toolsGrid"></div>
             </div>
             <div class="tools-view" hidden>
-                <div div class="tools-content">
-                    <div class="tools-card">
-                        <img src="../../assets/images/TallerModule/exp_card.png" class="tools-card-image">
-                        <button class="experience-back" id="experience-back" aria-label="Regresar a mi trayectoria" title="Regresar"></button>
+                <div class="tools-card" role="dialog" aria-modal="true" aria-labelledby="tool-name">
+                    <img src="../../assets/images/TallerModule/toolsCard.png" class="tools-card-image" alt="">
+                    <button class="tools-close" id="tools-close" aria-label="Cerrar herramienta" title="Cerrar"></button>
+                    <div class="tools-content">
+                        <div class="tool-summary">
+                            <span class="tool-summary-slot">
+                                <img id="tool-icon" class="tool-summary-icon" alt="">
+                            </span>
+                            <h1 class="tool-summary-name" id="tool-name"></h1>
+                            <p class="tool-summary-description" id="tool-description"></p>
+                            <div class="tool-companies" id="tool-companies-box">
+                                <h3 class="tool-companies-title">Dónde la usé</h3>
+                                <div class="tool-companies-list" id="tool-companies"></div>
+                            </div>
+                        </div>
+                        <div class="tool-details">
+                            <div class="tool-usage">
+                                <div class="info-subtitle">
+                                    <img src="../../assets/icons/myrole_icon.png" class="subtitle-icon" alt="">
+                                    <h3 class="subtitle">Cómo la he usado</h3>
+                                </div>
+                                <p id="tool-usage" class="content-info"></p>
+                            </div>
+                            <div class="tool-highlights">
+                                <div class="info-subtitle">
+                                    <img src="../../assets/icons/tecs_icon.png" class="subtitle-icon" alt="">
+                                    <h3 class="subtitle">Lo que hago con ella</h3>
+                                </div>
+                                <ul class="tool-highlights-list" id="tool-highlights"></ul>
+                            </div>
+                            <div class="tool-note">
+                                <div class="info-subtitle">
+                                    <img src="../../assets/icons/grown_icon.png" class="subtitle-icon" alt="">
+                                    <h3 class="subtitle">Mi nota</h3>
+                                </div>
+                                <p id="tool-note" class="content-info"></p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="tools-carrusel">
+                    <div class="tools-pagination">
+                        <button class="tools-pagination-button" id="previous-tool" aria-label="Herramienta anterior">‹</button>
+                        <span class="tools-pagination-current" id="tool-current"></span>
+                        <button class="tools-pagination-button" id="next-tool" aria-label="Siguiente herramienta">›</button>
                     </div>
                 </div>
             </div>

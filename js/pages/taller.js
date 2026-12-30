@@ -6,6 +6,7 @@
  * - Cargar la información desde experiences.json.
  * - Actualizar dinámicamente el contenido de la experiencia.
  * - Gestionar la navegación de la experiencia.
+ * - Mostrar la caja de herramientas y la tarjeta de cada herramienta.
  *
  * @file taller.js
  * @author Tania Del Angel
@@ -37,9 +38,21 @@ const experienceBack = document.getElementById("experience-back");
 const previousExperience = document.getElementById("previous-experience");
 const nextExperience = document.getElementById("next-experience");
 const paginationCurrent = document.getElementById("pagination-current");
-const workshopTools = document.querySelector(".toolsView"); 
 const toolsGrid = document.getElementById("toolsGrid");
 const toolsView = document.querySelector(".tools-view");
+const toolsContent = document.querySelector(".tools-content");
+const toolsClose = document.getElementById("tools-close");
+const toolIcon = document.getElementById("tool-icon");
+const toolName = document.getElementById("tool-name");
+const toolDescription = document.getElementById("tool-description");
+const toolCompaniesBox = document.getElementById("tool-companies-box");
+const toolCompanies = document.getElementById("tool-companies");
+const toolUsage = document.getElementById("tool-usage");
+const toolHighlights = document.getElementById("tool-highlights");
+const toolNote = document.getElementById("tool-note");
+const toolCurrent = document.getElementById("tool-current");
+const previousTool = document.getElementById("previous-tool");
+const nextTool = document.getElementById("next-tool");
 let currentTechnologyPage = 0;
 let technologyPages = [];
 let currentExperienceIndex = 0;
@@ -47,6 +60,8 @@ let experienceKeys = [];
 let experiencesData = {};
 let toolsData = {};
 let toolsKeys = [];
+let currentToolIndex = 0;
+let lastToolButton = null;
 
 fetch("../../data/experiences.json")
     .then(response => response.json())
@@ -300,12 +315,19 @@ function updatePagination(position) {
 }
 
 
+/**
+ * Pinta en la caja de herramientas las primeras herramientas
+ * de tools_data.json.
+ *
+ * @param {number} limit - Cantidad de herramientas visibles en la caja.
+ * @returns {void}
+ */
 function renderTools(limit) {
     toolsGrid.innerHTML = "";
     toolsKeys.slice(0, limit).forEach(toolId => {
         const tool = toolsData[toolId];
         const button = document.createElement("button");
-        button.classList.add("tool-button");       
+        button.classList.add("tool-button");
         button.innerHTML = `
             <span class="tool-slot">
                 <img 
@@ -316,15 +338,146 @@ function renderTools(limit) {
             <span class="tool-name">${tool.name}</span>
         `;
         button.addEventListener("click", () => {
-           openTool(tool);
+            lastToolButton = button;
+            openTool(toolId);
         });
         toolsGrid.appendChild(button);
     });
 }
 
-
-function openTool(tool){
-   /* workshop.classList.add("zooming");
-    toolsView.hidden = false;*/
-    
+/**
+ * Abre la tarjeta de herramientas con el mismo zoom
+ * que usa la tarjeta de experiencia.
+ *
+ * @param {string} toolId - Key de la herramienta en tools_data.json.
+ * @returns {void}
+ */
+function openTool(toolId) {
+    workshop.classList.add("zooming");
+    toolsView.hidden = false;
+    fillTool(toolId);
+    setTimeout(() => {
+        toolsView.classList.add("visible");
+        toolsClose.focus();
+    }, 300);
 }
+
+/**
+ * Cierra la tarjeta de herramientas y regresa al taller.
+ *
+ * @returns {void}
+ */
+function closeTool() {
+    toolsView.classList.remove("visible");
+    workshop.classList.remove("zooming");
+    setTimeout(() => {
+        toolsView.hidden = true;
+        if (lastToolButton) {
+            lastToolButton.focus();
+        }
+    }, 500);
+}
+
+/**
+ * Llena la tarjeta con la información de una herramienta.
+ *
+ * @param {string} toolId - Key de la herramienta en tools_data.json.
+ * @returns {void}
+ */
+function fillTool(toolId) {
+    const tool = toolsData[toolId];
+    if (!tool) {
+        return;
+    }
+    currentToolIndex = toolsKeys.indexOf(toolId);
+
+    toolIcon.src = TOOLS_ICONS.get(toolId) ?? "";
+    toolIcon.alt = tool.name;
+    toolName.textContent = tool.name;
+    toolDescription.textContent = tool.shortDescription;
+    toolUsage.textContent = tool.details.usage;
+    toolNote.textContent = tool.details.note;
+
+    toolHighlights.innerHTML = "";
+    tool.details.highlights.forEach(highlight => {
+        const item = document.createElement("li");
+        item.textContent = highlight;
+        toolHighlights.appendChild(item);
+    });
+
+    fillToolCompanies(tool.name);
+    toolCurrent.textContent = `${currentToolIndex + 1}/${toolsKeys.length}`;
+}
+
+/**
+ * Muestra los iconos de las empresas donde usé la herramienta,
+ * cruzando su nombre con las tecnologías de experiences.json.
+ *
+ * @param {string} name - Nombre de la herramienta.
+ * @returns {void}
+ */
+function fillToolCompanies(name) {
+    toolCompanies.innerHTML = "";
+    const companiesWithTool = Object.entries(experiencesData)
+        .filter(([, companyData]) =>
+            companyData.technologies.some(technology =>
+                normalizeName(technology) === normalizeName(name)
+            )
+        );
+
+    companiesWithTool.forEach(([companyKey, companyData]) => {
+        const icon = document.createElement("img");
+        icon.classList.add("tool-company");
+        icon.src = COMPANIES_ICONS.get(companyKey);
+        icon.alt = companyData.company;
+        icon.title = companyData.company;
+        toolCompanies.appendChild(icon);
+    });
+    toolCompaniesBox.hidden = companiesWithTool.length === 0;
+}
+
+/**
+ * Normaliza un nombre para comparar "Salesforce CLI" con "SalesforceCLI".
+ *
+ * @param {string} name - Nombre a normalizar.
+ * @returns {string}
+ */
+function normalizeName(name) {
+    return name.toLowerCase().replace(/\s+/g, "");
+}
+
+/**
+ * Cambia a la herramienta anterior o siguiente con un pequeño fundido.
+ *
+ * @param {number} step - -1 para la anterior, 1 para la siguiente.
+ * @returns {void}
+ */
+function moveTool(step) {
+    if (toolsKeys.length === 0) {
+        return;
+    }
+    const nextIndex =
+        (currentToolIndex + step + toolsKeys.length) % toolsKeys.length;
+    toolsContent.classList.add("changing");
+    setTimeout(() => {
+        fillTool(toolsKeys[nextIndex]);
+        toolsContent.classList.remove("changing");
+    }, 200);
+}
+
+toolsClose.addEventListener("click", closeTool);
+previousTool.addEventListener("click", () => moveTool(-1));
+nextTool.addEventListener("click", () => moveTool(1));
+
+document.addEventListener("keydown", event => {
+    if (toolsView.hidden) {
+        return;
+    }
+    if (event.key === "Escape") {
+        closeTool();
+    } else if (event.key === "ArrowLeft") {
+        moveTool(-1);
+    } else if (event.key === "ArrowRight") {
+        moveTool(1);
+    }
+});

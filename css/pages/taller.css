@@ -635,19 +635,225 @@ ZOOMING EXPERIENCE CONTENT
 .tool-button:hover {
     transform: scale(1.05);
 }
-.tools-card-image {
-    position: absolute;   
-    height: 88vh;
-    width: auto;
-    object-fit: fill;   
+
+.zooming .workshop-tools {
+    visibility: hidden;
 }
-.tools-card {   
+
+/* ============================================================================
+ TOOL CARD
+ La tarjeta mantiene la proporción de toolsCard.png (1536x1024), así que todo
+ el contenido se posiciona en % de la propia tarjeta y no de la pantalla.
+=============================================================================== */
+.tools-view {
     position: absolute;
     inset: 0;
+    z-index: 20;
     display: flex;
     align-items: center;
     justify-content: center;
+}
+.tools-view[hidden] {
+    display: none;
+}
+.tools-card {
+    position: relative;
+    height: min(86vh, 61vw);
+    aspect-ratio: 1536 / 1024;
     opacity: 0;
     transform: scale(0.9);
     transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.tools-view.visible .tools-card {
+    opacity: 1;
+    transform: scale(1);
+}
+.tools-card-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Botón invisible encima de la X dibujada en la tarjeta */
+.tools-close {
+    position: absolute;
+    top: 8.4%;
+    left: 88.6%;
+    width: 5.6%;
+    aspect-ratio: 1;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    z-index: 30;
+    transition: transform 0.2s ease;
+}
+.tools-close:hover {
+    transform: scale(1.1);
+}
+.tools-close:focus-visible {
+    outline: 2px solid #fde8b7;
+    outline-offset: 2px;
+}
+
+.tools-content {
+    position: absolute;
+    top: 21%;
+    left: 10%;
+    width: 79%;
+    height: 61%;
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    gap: 5%;
+    opacity: 1;
+    transition: opacity 0.2s ease;
+}
+.tools-content.changing {
+    opacity: 0;
+}
+
+/* ------------------------------
+   Columna izquierda: la herramienta
+------------------------------ */
+.tool-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-height: 0;
+}
+.tool-summary-slot {
+    width: 42%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #8b4d28, #6f351d);
+    border: 3px solid #4a2618;
+    border-radius: 10px;
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.15),
+        0 3px 6px rgba(0,0,0,.3);
+}
+.tool-summary-icon {
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+}
+.tool-summary-name {
+    margin: 10px 0 0;
+    font-family: "Bitcount Grid Double", system-ui;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-size: clamp(18px, 2.2vw, 30px);
+    color: #192157;
+}
+.tool-summary-description {
+    margin: 6px 0 0;
+    font-family: "Outfit", sans-serif;
+    font-weight: 300;
+    font-size: clamp(11px, 1vw, 14px);
+    color: #3a2418;
+}
+.tool-companies {
+    margin-top: auto;
+    padding-top: 8px;
+}
+.tool-companies[hidden] {
+    display: none;
+}
+.tool-companies-title {
+    margin: 0 0 6px;
+    font-family: "Viga", sans-serif;
+    font-weight: 400;
+    font-size: clamp(10px, 0.9vw, 13px);
+    color: #192157;
+}
+.tool-companies-list {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+.tool-company {
+    width: clamp(26px, 2.6vw, 38px);
+    height: clamp(26px, 2.6vw, 38px);
+    object-fit: contain;
+}
+
+/* ------------------------------
+   Columna derecha: los detalles
+------------------------------ */
+.tool-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    padding-right: 6px;
+}
+.tool-details .content-info {
+    font-size: clamp(11px, 1vw, 15px);
+}
+.tool-highlights-list {
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+}
+.tool-highlights-list li {
+    padding: 4px 8px;
+    font-family: "Outfit", sans-serif;
+    font-weight: 400;
+    font-size: clamp(10px, 0.9vw, 13px);
+    color: #192157;
+    background: rgba(27, 38, 98, 0.08);
+    border: 1px dashed rgba(27, 38, 98, 0.35);
+    border-radius: 6px;
+}
+.tool-note .content-info {
+    font-style: italic;
+}
+
+/* ------------------------------
+   Paginación sobre la placa azul de abajo
+------------------------------ */
+.tools-pagination {
+    position: absolute;
+    top: 86.6%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 17%;
+    height: 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 30;
+}
+.tools-pagination-button {
+    border: none;
+    background: none;
+    padding: 0 8px;
+    font-family: "Amaranth", sans-serif;
+    font-size: clamp(20px, 2vw, 30px);
+    line-height: 1;
+    color: #fde8b7;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.tools-pagination-button:hover {
+    transform: scale(1.2);
+}
+.tools-pagination-current {
+    font-family: "Amaranth", sans-serif;
+    font-size: clamp(12px, 1.1vw, 16px);
+    color: #fde8b7;
 }
