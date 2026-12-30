@@ -1,4 +1,26 @@
 {
+    "salesforce-agentforcesalesfound": {
+        "name": "Agentforce Sales foundations",
+        "issuer": "Salesforce",
+        "type": "Certificado",
+        "badgeLabel": "Salesforce",
+        "caption": "Sales",
+        "date": "31-05-2026",
+        "credentialId": "786288",
+        "verifyUrl": "sforce.co/verifycerts",
+        "badgeImage": ""
+    },
+    "salesforce-platformfound": {
+        "name": "Platform foundations",
+        "issuer": "Salesforce",
+        "type": "Certificado",
+        "badgeLabel": "Salesforce",
+        "caption": "Platform",
+        "date": "31-05-2026",
+        "credentialId": "7482395",
+        "verifyUrl": "sforce.co/verifycerts",
+        "badgeImage": ""
+    },
     "cisco-cybersecurity": {
         "name": "Introduction to Cybersecurity",
         "issuer": "Cisco Networking Academy",
