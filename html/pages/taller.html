@@ -106,52 +106,89 @@
                 <h2 class="tools-title">Caja de herramientas</h2>
                 <div class="tools-grid" id="toolsGrid"></div>
             </div>
-            <div class="tools-view" hidden>
-                <div class="tools-card" role="dialog" aria-modal="true" aria-labelledby="tool-name">
-                    <img src="../../assets/images/TallerModule/toolsCard.png" class="tools-card-image" alt="">
-                    <button class="tools-close" id="tools-close" aria-label="Cerrar herramienta" title="Cerrar"></button>
-                    <div class="tools-content">
-                        <div class="tool-summary">
-                            <span class="tool-summary-slot">
-                                <img id="tool-icon" class="tool-summary-icon" alt="">
-                            </span>
-                            <h1 class="tool-summary-name" id="tool-name"></h1>
-                            <p class="tool-summary-description" id="tool-description"></p>
-                            <div class="tool-companies" id="tool-companies-box">
-                                <h3 class="tool-companies-title">Dónde la usé</h3>
-                                <div class="tool-companies-list" id="tool-companies"></div>
+            <div class="workshop-certs" id="workshop-certs">
+                <img src="../../assets/images/TallerModule/certs_board.png" class="certs-board" alt="">
+                <h2 class="certs-title">Mis certificaciones</h2>
+                <div class="certs-paper">
+                    <div class="certs-grid" id="certs-grid"></div>
+                    <p class="certs-hint" id="certs-hint">Selecciona una insignia para ver más detalles</p>
+                    <div class="cert-detail" id="cert-detail" hidden>
+                        <button class="cert-detail-close" id="cert-detail-close" aria-label="Cerrar detalle" title="Cerrar">×</button>
+                        <div class="cert-detail-header">
+                            <span class="cert-badge cert-badge-large" id="cert-detail-badge"></span>
+                            <div>
+                                <h3 class="cert-detail-name" id="cert-detail-name"></h3>
+                                <p class="cert-detail-issuer" id="cert-detail-issuer"></p>
+                                <p class="cert-detail-date" id="cert-detail-date"></p>
                             </div>
                         </div>
-                        <div class="tool-details">
-                            <div class="tool-usage">
-                                <div class="info-subtitle">
-                                    <img src="../../assets/icons/myrole_icon.png" class="subtitle-icon" alt="">
-                                    <h3 class="subtitle">Cómo la he usado</h3>
-                                </div>
-                                <p id="tool-usage" class="content-info"></p>
-                            </div>
-                            <div class="tool-highlights">
-                                <div class="info-subtitle">
-                                    <img src="../../assets/icons/tecs_icon.png" class="subtitle-icon" alt="">
-                                    <h3 class="subtitle">Lo que hago con ella</h3>
-                                </div>
-                                <ul class="tool-highlights-list" id="tool-highlights"></ul>
-                            </div>
-                            <div class="tool-note">
-                                <div class="info-subtitle">
-                                    <img src="../../assets/icons/grown_icon.png" class="subtitle-icon" alt="">
-                                    <h3 class="subtitle">Mi nota</h3>
-                                </div>
-                                <p id="tool-note" class="content-info"></p>
-                            </div>
+                        <div class="cert-detail-credential" id="cert-detail-credential">
+                            <p class="cert-detail-label">Código de verificación</p>
+                            <p class="cert-detail-code" id="cert-detail-code"></p>
                         </div>
-                    </div>
-                    <div class="tools-pagination">
-                        <button class="tools-pagination-button" id="previous-tool" aria-label="Herramienta anterior">‹</button>
-                        <span class="tools-pagination-current" id="tool-current"></span>
-                        <button class="tools-pagination-button" id="next-tool" aria-label="Siguiente herramienta">›</button>
+                        <a class="cert-detail-link" id="cert-detail-link" target="_blank" rel="noopener">Verificar credencial ↗</a>
                     </div>
                 </div>
+            </div>
+            <div class="tools-view" hidden>
+                <div class="tools-stage">
+                    <div class="tools-card" role="dialog" aria-modal="true" aria-labelledby="tool-name">
+                        <img src="../../assets/images/TallerModule/toolsCard.png" class="tools-card-image" alt="">
+                        <button class="tools-close" id="tools-close" aria-label="Cerrar herramienta" title="Cerrar"></button>
+                        <div class="tools-content">
+                            <div class="tool-header">
+                                <span class="tool-summary-slot">
+                                    <img id="tool-icon" class="tool-summary-icon" alt="">
+                                </span>
+                                <div class="tool-header-text">
+                                    <h1 class="tool-summary-name" id="tool-name"></h1>
+                                    <span class="tool-category" id="tool-category"></span>
+                                    <p class="tool-summary-description" id="tool-description"></p>
+                                </div>
+                            </div>
+                            <div class="tool-columns">
+                                <div class="tool-usage">
+                                    <div class="info-subtitle">
+                                        <img src="../../assets/icons/tecs_icon.png" class="subtitle-icon" alt="">
+                                        <h3 class="subtitle">¿Cómo la he utilizado?</h3>
+                                    </div>
+                                    <p id="tool-usage" class="content-info"></p>
+                                    <div class="tool-note">
+                                        <img src="../../assets/icons/grown_icon.png" class="tool-note-icon" alt="">
+                                        <p id="tool-note"></p>
+                                    </div>
+                                </div>
+                                <div class="tool-participation">
+                                    <div class="info-subtitle">
+                                        <img src="../../assets/icons/myrole_icon.png" class="subtitle-icon" alt="">
+                                        <h3 class="subtitle">Mi participación</h3>
+                                    </div>
+                                    <ul class="tool-highlights-list" id="tool-highlights"></ul>
+                                    <div class="tool-companies" id="tool-companies-box">
+                                        <h3 class="tool-companies-title">Dónde la usé</h3>
+                                        <div class="tool-companies-list" id="tool-companies"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tools-pagination">
+                            <span class="tools-pagination-current" id="tool-current"></span>
+                        </div>
+                    </div>
+                    <div class="tools-carousel">
+                        <button class="tools-carousel-arrow" id="previous-tool" aria-label="Herramienta anterior">‹</button>
+                        <div class="tools-carousel-track" id="tools-carousel"></div>
+                        <button class="tools-carousel-arrow" id="next-tool" aria-label="Siguiente herramienta">›</button>
+                    </div>
+                </div>
+                <div class="tools-guide" aria-hidden="true">
+                    <div class="tools-guide-bubble">
+                        <p class="tools-guide-title">¿Necesitas ayuda?</p>
+                        <p class="tools-guide-text">Selecciona otra herramienta o usa las flechas para explorar.</p>
+                    </div>
+                    <img src="../../assets/images/TallerModule/Ada_Character/senalar.png" class="tools-guide-character" alt="">
+                </div>
+                <button class="tools-return" id="tools-return">← Volver al Taller</button>
             </div>
         </div>
         <div id="help-container" data-help="../../data/help/taller.json"></div>

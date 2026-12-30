@@ -1,0 +1,79 @@
+{
+    "cisco-cybersecurity": {
+        "name": "Introduction to Cybersecurity",
+        "issuer": "Cisco Networking Academy",
+        "type": "Curso",
+        "badgeLabel": "Cisco",
+        "caption": "Ciberseguridad",
+        "date": "",
+        "credentialId": "",
+        "verifyUrl": "",
+        "badgeImage": ""
+    },
+    "cisco-pcap": {
+        "name": "PCAP: Programming Essentials in Python",
+        "issuer": "Cisco Networking Academy",
+        "type": "Curso",
+        "badgeLabel": "Cisco",
+        "caption": "Python",
+        "date": "",
+        "credentialId": "",
+        "verifyUrl": "",
+        "badgeImage": ""
+    },
+    "cisco-linux-essentials": {
+        "name": "NDG Linux Essentials",
+        "issuer": "Cisco Networking Academy",
+        "type": "Curso",
+        "badgeLabel": "Cisco",
+        "caption": "Linux Essentials",
+        "date": "",
+        "credentialId": "",
+        "verifyUrl": "",
+        "badgeImage": ""
+    },
+    "cisco-linux-unhatched": {
+        "name": "NDG Linux Unhatched",
+        "issuer": "Cisco Networking Academy",
+        "type": "Curso",
+        "badgeLabel": "Cisco",
+        "caption": "Linux Unhatched",
+        "date": "",
+        "credentialId": "",
+        "verifyUrl": "",
+        "badgeImage": ""
+    },
+    "santander-digital": {
+        "name": "Introducción a las habilidades digitales",
+        "issuer": "Santander",
+        "type": "Curso",
+        "badgeLabel": "Santander",
+        "caption": "Habilidades digitales",
+        "date": "",
+        "credentialId": "",
+        "verifyUrl": "",
+        "badgeImage": ""
+    },
+    "bedu-android": {
+        "name": "Desarrollo móvil con Android",
+        "issuer": "Bedu",
+        "type": "Curso",
+        "badgeLabel": "Bedu",
+        "caption": "Android",
+        "date": "",
+        "credentialId": "",
+        "verifyUrl": "",
+        "badgeImage": ""
+    },
+    "scrumstudy-sfc": {
+        "name": "Fundamentos de SCRUM (SFC)",
+        "issuer": "SCRUMstudy",
+        "type": "Certificación",
+        "badgeLabel": "Scrum",
+        "caption": "Scrum",
+        "date": "",
+        "credentialId": "",
+        "verifyUrl": "",
+        "badgeImage": ""
+    }
+}

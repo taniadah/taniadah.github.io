@@ -63,3 +63,15 @@ export const TOOLS_ICONS = new Map([
     ["windowsserver", "../../assets/icons/ws_cozy.png"],
     ["xamarin", "../../assets/icons/xamarin_cozy.png"],
 ]);
+
+export const TOOL_CATEGORIES = new Map([
+    ["technology", "Tecnología"],
+]);
+
+/* Colores de cada insignia de certificación según quien la emite */
+export const CERT_ISSUER_COLORS = new Map([
+    ["Cisco Networking Academy", "#1d6fa5"],
+    ["Santander", "#c8322b"],
+    ["Bedu", "#3b8a5a"],
+    ["SCRUMstudy", "#d6a84f"],
+]);

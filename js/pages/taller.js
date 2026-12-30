@@ -7,6 +7,7 @@
  * - Actualizar dinámicamente el contenido de la experiencia.
  * - Gestionar la navegación de la experiencia.
  * - Mostrar la caja de herramientas y la tarjeta de cada herramienta.
+ * - Mostrar el tablero de certificaciones y su detalle.
  *
  * @file taller.js
  * @author Tania Del Angel
@@ -17,7 +18,9 @@ import {
     COMPANIES_ICONS,
     TECHNOLOGY_ICONS,
     TOOLS_ICONS,
-    VISIBLE_TOOLS
+    VISIBLE_TOOLS,
+    TOOL_CATEGORIES,
+    CERT_ISSUER_COLORS
 } from "../constants/constanst_taller.js";
 
 
@@ -51,6 +54,20 @@ const toolUsage = document.getElementById("tool-usage");
 const toolHighlights = document.getElementById("tool-highlights");
 const toolNote = document.getElementById("tool-note");
 const toolCurrent = document.getElementById("tool-current");
+const toolCategory = document.getElementById("tool-category");
+const toolsCarousel = document.getElementById("tools-carousel");
+const toolsReturn = document.getElementById("tools-return");
+const certsGrid = document.getElementById("certs-grid");
+const certsHint = document.getElementById("certs-hint");
+const certDetail = document.getElementById("cert-detail");
+const certDetailClose = document.getElementById("cert-detail-close");
+const certDetailBadge = document.getElementById("cert-detail-badge");
+const certDetailName = document.getElementById("cert-detail-name");
+const certDetailIssuer = document.getElementById("cert-detail-issuer");
+const certDetailDate = document.getElementById("cert-detail-date");
+const certDetailCredential = document.getElementById("cert-detail-credential");
+const certDetailCode = document.getElementById("cert-detail-code");
+const certDetailLink = document.getElementById("cert-detail-link");
 const previousTool = document.getElementById("previous-tool");
 const nextTool = document.getElementById("next-tool");
 let currentTechnologyPage = 0;
@@ -62,6 +79,8 @@ let toolsData = {};
 let toolsKeys = [];
 let currentToolIndex = 0;
 let lastToolButton = null;
+let certificationsData = {};
+let lastCertButton = null;
 
 fetch("../../data/experiences.json")
     .then(response => response.json())
@@ -87,6 +106,14 @@ fetch("../../data/tools_data.json")
         toolsData = tools;
         toolsKeys = Object.keys(tools);
         renderTools(VISIBLE_TOOLS);
+        buildToolsCarousel();
+    });
+
+fetch("../../data/certifications.json")
+    .then(response => response.json())
+    .then(certifications => {
+        certificationsData = certifications;
+        renderCertifications();
     });
 
 technologyPrevious.addEventListener("click", () => {
@@ -358,6 +385,7 @@ function openTool(toolId) {
     fillTool(toolId);
     setTimeout(() => {
         toolsView.classList.add("visible");
+        highlightCarousel(toolId);
         toolsClose.focus();
     }, 300);
 }
@@ -394,6 +422,7 @@ function fillTool(toolId) {
     toolIcon.src = TOOLS_ICONS.get(toolId) ?? "";
     toolIcon.alt = tool.name;
     toolName.textContent = tool.name;
+    toolCategory.textContent = TOOL_CATEGORIES.get(tool.category) ?? tool.category;
     toolDescription.textContent = tool.shortDescription;
     toolUsage.textContent = tool.details.usage;
     toolNote.textContent = tool.details.note;
@@ -407,6 +436,50 @@ function fillTool(toolId) {
 
     fillToolCompanies(tool.name);
     toolCurrent.textContent = `${currentToolIndex + 1}/${toolsKeys.length}`;
+    highlightCarousel(toolId);
+}
+
+/**
+ * Construye el carrusel de herramientas debajo de la tarjeta,
+ * con todas las herramientas de tools_data.json.
+ *
+ * @returns {void}
+ */
+function buildToolsCarousel() {
+    toolsCarousel.innerHTML = "";
+    toolsKeys.forEach(toolId => {
+        const tool = toolsData[toolId];
+        const item = document.createElement("button");
+        item.classList.add("carousel-tool");
+        item.dataset.tool = toolId;
+        item.title = tool.name;
+        item.innerHTML = `
+            <span class="carousel-tool-slot"><img alt=""></span>
+            <span class="carousel-tool-name"></span>
+        `;
+        item.querySelector("img").src = TOOLS_ICONS.get(toolId) ?? "";
+        item.querySelector(".carousel-tool-name").textContent = tool.name;
+        item.addEventListener("click", () => changeTool(toolId));
+        toolsCarousel.appendChild(item);
+    });
+}
+
+/**
+ * Marca la herramienta activa en el carrusel y la centra.
+ *
+ * @param {string} toolId - Key de la herramienta activa.
+ * @returns {void}
+ */
+function highlightCarousel(toolId) {
+    toolsCarousel.querySelectorAll(".carousel-tool").forEach(item => {
+        const isActive = item.dataset.tool === toolId;
+        item.classList.toggle("active", isActive);
+        item.setAttribute("aria-current", isActive ? "true" : "false");
+        if (isActive && !toolsView.hidden) {
+            const left = item.offsetLeft - (toolsCarousel.clientWidth - item.offsetWidth) / 2;
+            toolsCarousel.scrollTo({ left, behavior: "smooth" });
+        }
+    });
 }
 
 /**
@@ -458,19 +531,33 @@ function moveTool(step) {
     }
     const nextIndex =
         (currentToolIndex + step + toolsKeys.length) % toolsKeys.length;
+    changeTool(toolsKeys[nextIndex]);
+}
+
+/**
+ * Cambia la herramienta de la tarjeta con un pequeño fundido.
+ *
+ * @param {string} toolId - Key de la herramienta a mostrar.
+ * @returns {void}
+ */
+function changeTool(toolId) {
     toolsContent.classList.add("changing");
     setTimeout(() => {
-        fillTool(toolsKeys[nextIndex]);
+        fillTool(toolId);
         toolsContent.classList.remove("changing");
     }, 200);
 }
 
 toolsClose.addEventListener("click", closeTool);
+toolsReturn.addEventListener("click", closeTool);
 previousTool.addEventListener("click", () => moveTool(-1));
 nextTool.addEventListener("click", () => moveTool(1));
 
 document.addEventListener("keydown", event => {
     if (toolsView.hidden) {
+        if (event.key === "Escape" && !certDetail.hidden) {
+            closeCertification();
+        }
         return;
     }
     if (event.key === "Escape") {
@@ -481,3 +568,103 @@ document.addEventListener("keydown", event => {
         moveTool(1);
     }
 });
+
+/**
+ * Pinta las insignias del tablero de certificaciones.
+ *
+ * @returns {void}
+ */
+function renderCertifications() {
+    certsGrid.innerHTML = "";
+    Object.entries(certificationsData).forEach(([certId, cert]) => {
+        const button = document.createElement("button");
+        button.classList.add("cert-button");
+        button.title = cert.name;
+        button.setAttribute("aria-label", `${cert.name}, ${cert.issuer}`);
+        button.appendChild(buildBadge(cert));
+        const caption = document.createElement("span");
+        caption.classList.add("cert-caption");
+        caption.textContent = cert.caption;
+        button.appendChild(caption);
+        button.addEventListener("click", () => {
+            lastCertButton = button;
+            openCertification(certId);
+        });
+        certsGrid.appendChild(button);
+    });
+}
+
+/**
+ * Crea la insignia hexagonal de una certificación: usa su imagen
+ * si existe o, si no, el color de quien la emite con una etiqueta.
+ *
+ * @param {Object} cert - Datos de la certificación.
+ * @param {HTMLElement} [badge] - Elemento a reutilizar.
+ * @returns {HTMLElement}
+ */
+function buildBadge(cert, badge = document.createElement("span")) {
+    badge.className = badge.classList.contains("cert-badge-large")
+        ? "cert-badge cert-badge-large"
+        : "cert-badge";
+    badge.innerHTML = "";
+    badge.style.setProperty("--badge-color", CERT_ISSUER_COLORS.get(cert.issuer) ?? "#1B2662");
+    if (cert.badgeImage) {
+        const image = document.createElement("img");
+        image.src = cert.badgeImage;
+        image.alt = "";
+        badge.appendChild(image);
+    } else {
+        const label = document.createElement("span");
+        label.classList.add("cert-badge-label");
+        label.textContent = cert.badgeLabel;
+        badge.appendChild(label);
+    }
+    return badge;
+}
+
+/**
+ * Muestra el detalle de una certificación dentro del mismo tablero.
+ * Los datos vacíos (fecha, código o enlace) no se muestran.
+ *
+ * @param {string} certId - Key de la certificación.
+ * @returns {void}
+ */
+function openCertification(certId) {
+    const cert = certificationsData[certId];
+    if (!cert) {
+        return;
+    }
+    buildBadge(cert, certDetailBadge);
+    certDetailName.textContent = cert.name;
+    certDetailIssuer.textContent = `${cert.type} · ${cert.issuer}`;
+    certDetailDate.textContent = cert.date ? `Obtenida: ${cert.date}` : "";
+    certDetailDate.hidden = !cert.date;
+    certDetailCode.textContent = cert.credentialId;
+    certDetailCredential.hidden = !cert.credentialId;
+    certDetailLink.hidden = !cert.verifyUrl;
+    if (cert.verifyUrl) {
+        certDetailLink.href = cert.verifyUrl;
+    } else {
+        certDetailLink.removeAttribute("href");
+    }
+    certsGrid.hidden = true;
+    certsHint.hidden = true;
+    certDetail.hidden = false;
+    certDetailClose.focus();
+}
+
+/**
+ * Cierra el detalle y regresa al tablero de insignias.
+ *
+ * @returns {void}
+ */
+function closeCertification() {
+    certDetail.hidden = true;
+    certsGrid.hidden = false;
+    certsHint.hidden = false;
+    if (lastCertButton) {
+        lastCertButton.focus();
+    }
+}
+
+certDetailClose.addEventListener("click", closeCertification);

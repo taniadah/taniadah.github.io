@@ -117,3 +117,9 @@
 .nav-button-icon{
     width: 30%;
 }
+/* En celular el botón del menú sube a la esquina para no tapar el contenido */
+@media (max-width: 1100px) {
+    .navbar-trigger {
+        top: 34px;
+    }
+}

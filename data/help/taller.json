@@ -33,13 +33,19 @@
             "pose": "senalar",
             "target": ".workshop-tools",
             "title": "Caja de herramientas",
-            "text": "Cada herramienta abre su propia tarjeta con cómo la he usado, lo que hago con ella y en qué empresas la usé."
+            "text": "Cada herramienta abre su propia tarjeta: cómo la he utilizado, mi participación y en qué empresas la usé."
         },
         {
             "pose": "explicar",
             "target": null,
             "title": "Dentro de una herramienta",
-            "text": "Usa las flechas de la placa azul, o las flechas ← → del teclado, para ver todas las herramientas. La X o la tecla Esc te regresan al Taller."
+            "text": "Abajo tienes un carrusel con todas mis herramientas: toca una o usa las flechas (también las del teclado). Para salir, usa la X, «Volver al Taller» o la tecla Esc."
+        },
+        {
+            "pose": "senalar",
+            "target": ".workshop-certs",
+            "title": "Mis certificaciones",
+            "text": "Toca una insignia y su detalle se abre aquí mismo, en el tablero. Con la X vuelves a ver todas."
         },
         {
             "pose": "senalar",

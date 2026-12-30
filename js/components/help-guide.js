@@ -44,6 +44,7 @@
         const helpButton = document.getElementById("help-button");
         document.getElementById("help-character").alt = helpData.character.name;
         document.getElementById("help-section").textContent = helpData.section;
+        document.getElementById("help-button-subtitle").textContent = `Pregunta a ${helpData.character.name}`;
 
         helpButton.addEventListener("click", openHelp);
         document.getElementById("help-close").addEventListener("click", closeHelp);
@@ -149,14 +150,19 @@
         const companion = document.getElementById("help-companion");
         const target = step.target ? document.querySelector(step.target) : null;
 
-        companion.classList.remove("left", "right", "center");
+        companion.classList.remove("left", "right", "center", "has-target", "place-top");
         if (!target) {
             spotlight.classList.add("empty");
             companion.classList.add("center");
             return;
         }
         const padding = 10;
-        const rect = target.getBoundingClientRect();
+        let rect = target.getBoundingClientRect();
+        // En celular el elemento puede estar fuera de pantalla: lo acercamos primero.
+        if (rect.top < 0 || rect.bottom > window.innerHeight) {
+            target.scrollIntoView({ block: "start" });
+            rect = target.getBoundingClientRect();
+        }
         spotlight.classList.remove("empty");
         spotlight.style.top = `${rect.top - padding}px`;
         spotlight.style.left = `${rect.left - padding}px`;
@@ -164,7 +170,10 @@
         spotlight.style.height = `${rect.height + padding * 2}px`;
 
         const targetCenter = rect.left + rect.width / 2;
-        companion.classList.add(targetCenter < window.innerWidth / 2 ? "right" : "left");
+        companion.classList.add(targetCenter < window.innerWidth / 2 ? "right" : "left", "has-target");
+        if (rect.top + rect.height / 2 > window.innerHeight / 2) {
+            companion.classList.add("place-top");
+        }
     }
 
     /**
