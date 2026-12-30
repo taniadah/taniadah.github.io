@@ -50,7 +50,7 @@
             "try": "#experience-back",
             "compact": true,
             "title": "Volver al Taller",
-            "text": "Toca mi dibujo con la flecha para regresar al Taller."
+            "text": "Toca «Regresar al Taller», junto a mi dibujo, para volver."
         },
         {
             "pose": "senalar",

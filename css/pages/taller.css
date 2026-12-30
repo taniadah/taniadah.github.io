@@ -244,7 +244,7 @@ ZOOMING EXPERIENCE CONTENT
 ============================== */
 .experience-timeline {
     position: absolute;
-    top: 24%;
+    top: 28%;
     left: 33%;
     width: 9%;
     height: 60%;
@@ -526,6 +526,24 @@ ZOOMING EXPERIENCE CONTENT
 }
 .experience-back:hover {
     transform: scale(1.05);
+}
+/* Etiqueta de texto bajo el dibujo de Ada para que se entienda que regresa */
+.experience-back-label {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translateX(-50%);
+    margin-top: 2px;
+    padding: 2px 8px;
+    white-space: nowrap;
+    font-family: "Amaranth", sans-serif;
+    font-size: 11px;
+    line-height: 1.2;
+    color: #fde8b7;
+    background: #1B2662;
+    border: 1px solid #d6a84f;
+    border-radius: 6px;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
 }
 
 .experience-back:focus {
@@ -1666,6 +1684,14 @@ ZOOMING EXPERIENCE CONTENT
         left: 8px;
         width: 64px;
         height: 56px;
+    }
+    .experience-back-label {
+        left: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+        margin: 0 0 0 6px;
+        font-size: 13px;
+        padding: 4px 10px;
     }
     .experience-timeline {
         position: static;
