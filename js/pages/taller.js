@@ -787,3 +787,66 @@ certTabs.forEach(tab => {
 adaDesk.addEventListener("click", () => {
     document.getElementById("help-button")?.click();
 });
+
+/**
+ * Escenas que usa la ayuda de Ada para llevar al visitante
+ * a cada parte del Taller mientras le explica.
+ */
+const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+
+window.TaniaWorldHelp = {
+    scenes: {
+        taller() {
+            let closed = false;
+            if (!experienceView.hidden) {
+                experienceBack.click();
+                closed = true;
+            }
+            if (!toolsView.hidden) {
+                closeTool();
+                closed = true;
+            }
+            if (!certDetail.hidden) {
+                closeCertification();
+            }
+            return wait(closed ? 600 : 0);
+        },
+        experience() {
+            if (!toolsView.hidden) {
+                closeTool();
+            }
+            if (experienceView.hidden) {
+                companies[0].click();
+                return wait(900);
+            }
+            return wait(0);
+        },
+        tool() {
+            if (!experienceView.hidden) {
+                experienceBack.click();
+            }
+            if (toolsView.hidden && toolsKeys.length > 0) {
+                lastToolButton = toolsGrid.querySelector(".tool-button");
+                openTool(toolsKeys[0]);
+                return wait(900);
+            }
+            return wait(0);
+        },
+        cert() {
+            if (!experienceView.hidden) {
+                experienceBack.click();
+            }
+            if (!toolsView.hidden) {
+                closeTool();
+            }
+            if (certDetail.hidden) {
+                if (certGroupKeys.length === 0) {
+                    selectCertGroup(currentCertGroup === "certificacion" ? "curso" : "certificacion");
+                }
+                lastCertButton = certsGrid.querySelector(".cert-button");
+                openCertification(certGroupKeys[0]);
+            }
+            return wait(150);
+        }
+    }
+};

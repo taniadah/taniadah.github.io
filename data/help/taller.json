@@ -13,51 +13,111 @@
     "steps": [
         {
             "pose": "saludar",
+            "scene": "taller",
             "target": null,
             "title": "¡Hola! Soy Ada",
-            "text": "Me levanté de mi escritorio para enseñarte el Taller de Tania's World. Aquí Tania guarda su experiencia, sus herramientas y sus certificaciones."
+            "text": "Me levanté de mi escritorio para enseñarte el Taller de Tania's World. Aquí Tania guarda su experiencia, sus herramientas y sus certificaciones. Vamos a recorrerlo juntos."
         },
         {
             "pose": "senalar",
+            "scene": "taller",
             "target": ".workshop-trajectory",
+            "try": ".trajectory-company",
             "title": "Mi trayectoria",
-            "text": "Haz clic en una empresa para abrir su tarjeta: qué hace la empresa, qué tecnologías usé, mis roles y lo que me llevé de ahí."
+            "text": "Toca una empresa para abrir su tarjeta con lo que hizo Tania ahí."
         },
         {
             "pose": "explicar",
-            "target": null,
-            "title": "Dentro de una experiencia",
-            "text": "La línea del tiempo de la izquierda te lleva a otra empresa y las flechas de abajo pasan a la siguiente. Para volver al Taller, toca mi dibujo en la esquina de la tarjeta."
+            "scene": "experience",
+            "target": ".experience-timeline",
+            "try": ".timeline-item",
+            "compact": true,
+            "title": "La línea del tiempo",
+            "text": "Aquí cambias de empresa. Toca la otra para verla."
+        },
+        {
+            "pose": "explicar",
+            "scene": "experience",
+            "target": ".experience-pagination",
+            "compact": true,
+            "title": "Pasar de página",
+            "text": "Con estas flechas recorres las experiencias en orden."
         },
         {
             "pose": "senalar",
+            "scene": "experience",
+            "target": "#experience-back",
+            "try": "#experience-back",
+            "compact": true,
+            "title": "Volver al Taller",
+            "text": "Toca mi dibujo con la flecha para regresar al Taller."
+        },
+        {
+            "pose": "senalar",
+            "scene": "taller",
             "target": ".workshop-tools",
+            "try": ".tool-button",
             "title": "Caja de herramientas",
-            "text": "Cada herramienta abre su propia tarjeta: cómo la he utilizado, mi participación y en qué empresas la usé."
+            "text": "Toca una herramienta para ver cómo la ha usado Tania."
         },
         {
             "pose": "explicar",
-            "target": null,
-            "title": "Dentro de una herramienta",
-            "text": "Abajo tienes un carrusel con todas mis herramientas: toca una o usa las flechas (también las del teclado). Para salir, usa la X, «Volver al Taller» o la tecla Esc."
+            "scene": "tool",
+            "target": ".tools-carousel",
+            "try": ".carousel-tool, .tools-carousel-arrow",
+            "compact": true,
+            "title": "Todas las herramientas",
+            "text": "Aquí están todas. Toca otra o usa las flechas, también las del teclado."
         },
         {
             "pose": "senalar",
+            "scene": "tool",
+            "target": "#tools-return",
+            "try": "#tools-return, #tools-close",
+            "compact": true,
+            "title": "Regresar",
+            "text": "Con este botón, la X de la tarjeta o la tecla Esc vuelves al Taller."
+        },
+        {
+            "pose": "senalar",
+            "scene": "taller",
             "target": ".workshop-certs",
+            "try": ".cert-button",
             "title": "Certificaciones y cursos",
-            "text": "Elige entre certificaciones y cursos y toca una insignia: su detalle se abre aquí mismo y con las flechas pasas a la siguiente. Con la X vuelves a verlas todas."
+            "text": "Elige una pestaña y toca una insignia para ver su detalle aquí mismo."
+        },
+        {
+            "pose": "explicar",
+            "scene": "cert",
+            "target": ".cert-detail-nav",
+            "try": ".cert-nav-button",
+            "compact": true,
+            "title": "Pasar de insignia",
+            "text": "Con estas flechas pasas a la siguiente sin salir del detalle."
         },
         {
             "pose": "senalar",
+            "scene": "cert",
+            "target": "#cert-detail-close",
+            "try": "#cert-detail-close",
+            "compact": true,
+            "title": "Cerrar el detalle",
+            "text": "Con la X vuelves a ver todas las insignias."
+        },
+        {
+            "pose": "senalar",
+            "scene": "taller",
             "target": ".navbar-trigger",
             "title": "El menú",
             "text": "Este botón abre el menú. Desde ahí regresas al mapa para visitar otros lugares de Tania's World."
         },
         {
             "pose": "confirmar",
+            "scene": "taller",
             "target": ".help-button",
             "title": "¡Listo para explorar!",
             "text": "Regreso a mi escritorio. Si te pierdes, toca este botón o tócame a mí y te vuelvo a explicar."
         }
-    ]
+    ],
+    "closeScene": "taller"
 }

@@ -46,51 +46,7 @@
     font-size: 12px;
     color: #c9c2b4;
 }
-@media (max-width: 1100px) {
-    .help-button {
-        top: auto;
-        bottom: 16px;
-        right: 14px;
-        padding: 4px;
-        border-radius: 50%;
-    }
-    .help-button-text {
-        display: none;
-    }
-    .help-character {
-        height: min(34vh, 260px);
-    }
-    .help-companion {
-        flex-direction: column;
-        align-items: center;
-    }
-    .help-companion.left,
-    .help-companion.right,
-    .help-companion.center {
-        left: 50%;
-        right: auto;
-        transform: translateX(-50%);
-    }
-    .help-bubble {
-        order: -1;
-        margin-bottom: 0;
-        width: min(340px, 90vw);
-    }
-    .help-bubble::before {
-        display: none;
-    }
-    /* Con un elemento resaltado solo queda la burbuja, lejos del elemento */
-    .help-companion.has-target .help-character {
-        display: none;
-    }
-    .help-companion.has-target {
-        bottom: 16px;
-    }
-    .help-companion.place-top {
-        top: 16px;
-        bottom: auto;
-    }
-}
+
 /* Brilla hasta que el visitante la abre por primera vez */
 .help-button-new {
     animation: help-pulse 1.6s ease-in-out infinite;
@@ -112,6 +68,58 @@
 }
 .help-guide.visible {
     opacity: 1;
+}
+/* En los pasos para practicar, los clics pasan a lo que está detrás */
+.help-guide.interactive,
+.help-guide.waiting {
+    pointer-events: none;
+}
+.help-guide.interactive .help-bubble {
+    pointer-events: auto;
+}
+.help-guide.interactive .help-spotlight {
+    animation: help-glow 1.4s ease-in-out infinite;
+}
+@keyframes help-glow {
+    0%, 100% { box-shadow: 0 0 0 3px #fde8b7, 0 0 0 9999px rgba(20, 14, 10, 0.6); }
+    50% { box-shadow: 0 0 0 6px #fde8b7, 0 0 0 9999px rgba(20, 14, 10, 0.6); }
+}
+.help-try {
+    margin: 8px 0 0;
+    padding: 6px 8px;
+    font-family: "Amaranth", sans-serif;
+    font-size: 13px;
+    color: #4c6b4a;
+    background: rgba(76, 107, 74, 0.1);
+    border: 1px dashed rgba(76, 107, 74, 0.5);
+    border-radius: 6px;
+}
+.help-try[hidden] {
+    display: none;
+}
+
+/* Pasos dentro de una tarjeta: solo la burbuja, sin el personaje */
+.help-companion.compact .help-character {
+    display: none;
+}
+.help-companion.compact .help-bubble {
+    margin-bottom: 0;
+}
+.help-companion.compact .help-bubble::before {
+    display: none;
+}
+.help-companion.compact[style*="top"] {
+    bottom: auto;
+}
+.help-companion.compact.wide-target {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: 24px;
+}
+.help-companion.compact.wide-target.place-top {
+    top: 24px;
+    bottom: auto;
 }
 /* La guía "se levanta" del escritorio al abrir la ayuda */
 .help-guide.visible .help-character {
@@ -265,4 +273,52 @@
     .help-button-new { animation: none; }
     .help-guide, .help-spotlight, .help-companion { transition: none; }
     .help-guide.visible .help-character { animation: none; }
+    .help-guide.interactive .help-spotlight { animation: none; }
+}
+
+/* Celular y tablet: va al final para ganarle a las reglas de escritorio */
+@media (max-width: 1100px) {
+    .help-button {
+        top: auto;
+        bottom: 16px;
+        right: 14px;
+        padding: 4px;
+        border-radius: 50%;
+    }
+    .help-button-text {
+        display: none;
+    }
+    .help-character {
+        height: min(34vh, 260px);
+    }
+    .help-companion {
+        flex-direction: column;
+        align-items: center;
+    }
+    .help-companion.left,
+    .help-companion.right,
+    .help-companion.center {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+    }
+    .help-bubble {
+        order: -1;
+        margin-bottom: 0;
+        width: min(340px, 90vw);
+    }
+    .help-bubble::before {
+        display: none;
+    }
+    /* Con un elemento resaltado solo queda la burbuja, lejos del elemento */
+    .help-companion.has-target .help-character {
+        display: none;
+    }
+    .help-companion.has-target {
+        bottom: 16px;
+    }
+    .help-companion.place-top {
+        top: 70px;
+        bottom: auto;
+    }
 }

@@ -1391,9 +1391,9 @@ ZOOMING EXPERIENCE CONTENT
 =============================================================================== */
 .ada-desk {
     position: absolute;
-    left: 27%;
-    bottom: 1%;
-    width: 27%;
+    left: 23%;
+    bottom: 0;
+    width: min(35%, 76vh);
     padding: 0;
     border: none;
     background: transparent;
@@ -1460,7 +1460,7 @@ ZOOMING EXPERIENCE CONTENT
         position: relative;
         left: auto;
         bottom: auto;
-        width: min(70vw, 320px);
+        width: min(92vw, 460px);
         order: 1;
     }
     .workshop-trajectory,

@@ -1,24 +1,24 @@
 {
     "salesforce-agentforcesalesfound": {
-        "name": "Agentforce Sales foundations",
+        "name": "Salesforce Certified Agentforce Sales Foundations",
         "issuer": "Salesforce",
-        "type": "Certificado",
+        "type": "Certificación",
         "badgeLabel": "Salesforce",
-        "caption": "Sales",
+        "caption": "Agentforce Sales",
         "date": "31-05-2026",
         "credentialId": "786288",
-        "verifyUrl": "sforce.co/verifycerts",
+        "verifyUrl": "https://sforce.co/verifycerts",
         "badgeImage": "../../assets/images/TallerModule/certsBadges/Salesforce Certified Agentforce Sales Foundations.png"
     },
     "salesforce-platformfound": {
-        "name": "Platform foundations",
+        "name": "Salesforce Certified Platform Foundations",
         "issuer": "Salesforce",
-        "type": "Certificado",
+        "type": "Certificación",
         "badgeLabel": "Salesforce",
         "caption": "Platform",
         "date": "31-05-2026",
         "credentialId": "7482395",
-        "verifyUrl": "sforce.co/verifycerts",
+        "verifyUrl": "https://sforce.co/verifycerts",
         "badgeImage": "../../assets/images/TallerModule/certsBadges/2025-03_Badge_SF-Certified_Platform-Foundations_High-Res.png"
     },
     "cisco-cybersecurity": {
