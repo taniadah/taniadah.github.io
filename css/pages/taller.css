@@ -639,6 +639,9 @@ ZOOMING EXPERIENCE CONTENT
 .zooming .workshop-tools {
     visibility: hidden;
 }
+.zooming ~ #help-container .help-button {
+    visibility: hidden;
+}
 
 /* ============================================================================
  TOOL CARD

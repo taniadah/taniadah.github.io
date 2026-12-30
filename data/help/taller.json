@@ -1,0 +1,57 @@
+{
+    "section": "El Taller",
+    "character": {
+        "name": "Ada",
+        "poses": {
+            "bienvenida": "../../assets/images/TallerModule/Ada_Character/Bienvenida.png",
+            "saludar": "../../assets/images/TallerModule/Ada_Character/Saludar.png",
+            "senalar": "../../assets/images/TallerModule/Ada_Character/senalar.png",
+            "explicar": "../../assets/images/TallerModule/Ada_Character/Explicar.png",
+            "confirmar": "../../assets/images/TallerModule/Ada_Character/Confirmar.png"
+        }
+    },
+    "steps": [
+        {
+            "pose": "saludar",
+            "target": null,
+            "title": "¡Hola! Soy Ada",
+            "text": "Cuido el Taller de Tania's World. Aquí Tania guarda su experiencia, sus herramientas y cómo las ha usado. Te enseño cómo funciona todo en unos pasos."
+        },
+        {
+            "pose": "senalar",
+            "target": ".workshop-trajectory",
+            "title": "Mi trayectoria",
+            "text": "Haz clic en una empresa para abrir su tarjeta: qué hace la empresa, qué tecnologías usé, mis roles y lo que me llevé de ahí."
+        },
+        {
+            "pose": "explicar",
+            "target": null,
+            "title": "Dentro de una experiencia",
+            "text": "La línea del tiempo de la izquierda te lleva a otra empresa y las flechas de abajo pasan a la siguiente. Para volver al Taller, toca mi dibujo en la esquina de la tarjeta."
+        },
+        {
+            "pose": "senalar",
+            "target": ".workshop-tools",
+            "title": "Caja de herramientas",
+            "text": "Cada herramienta abre su propia tarjeta con cómo la he usado, lo que hago con ella y en qué empresas la usé."
+        },
+        {
+            "pose": "explicar",
+            "target": null,
+            "title": "Dentro de una herramienta",
+            "text": "Usa las flechas de la placa azul, o las flechas ← → del teclado, para ver todas las herramientas. La X o la tecla Esc te regresan al Taller."
+        },
+        {
+            "pose": "senalar",
+            "target": ".navbar-trigger",
+            "title": "El menú",
+            "text": "Este botón abre el menú. Desde ahí regresas al mapa para visitar otros lugares de Tania's World."
+        },
+        {
+            "pose": "confirmar",
+            "target": ".help-button",
+            "title": "¡Listo para explorar!",
+            "text": "Si te pierdes, toca este botón cuando quieras y te vuelvo a explicar."
+        }
+    ]
+}
