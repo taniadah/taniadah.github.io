@@ -1,0 +1,101 @@
+{
+    "salesforce-agentforcesalesfound": {
+        "name": "Salesforce Certified Agentforce Sales Foundations",
+        "issuer": "Salesforce",
+        "type": "Certificación",
+        "badgeLabel": "Salesforce",
+        "caption": "Agentforce Sales",
+        "date": "31-05-2026",
+        "credentialId": "786288",
+        "verifyUrl": "https://sforce.co/verifycerts",
+        "badgeImage": "../../assets/images/TallerModule/certsBadges/Salesforce Certified Agentforce Sales Foundations.png"
+    },
+    "salesforce-platformfound": {
+        "name": "Salesforce Certified Platform Foundations",
+        "issuer": "Salesforce",
+        "type": "Certificación",
+        "badgeLabel": "Salesforce",
+        "caption": "Platform",
+        "date": "24-02-2026",
+        "credentialId": "7482395",
+        "verifyUrl": "https://sforce.co/verifycerts",
+        "badgeImage": "../../assets/images/TallerModule/certsBadges/2025-03_Badge_SF-Certified_Platform-Foundations_High-Res.png"
+    },
+    "cisco-cybersecurity": {
+        "name": "Introduction to Cybersecurity",
+        "issuer": "Cisco Networking Academy",
+        "type": "Curso",
+        "badgeLabel": "Cisco",
+        "caption": "Ciberseguridad",
+        "date": "",
+        "credentialId": "",
+        "verifyUrl": "",
+        "badgeImage": ""
+    },
+    "cisco-pcap": {
+        "name": "PCAP: Programming Essentials in Python",
+        "issuer": "Cisco Networking Academy",
+        "type": "Curso",
+        "badgeLabel": "Cisco",
+        "caption": "Python",
+        "date": "",
+        "credentialId": "",
+        "verifyUrl": "",
+        "badgeImage": ""
+    },
+    "cisco-linux-essentials": {
+        "name": "NDG Linux Essentials",
+        "issuer": "Cisco Networking Academy",
+        "type": "Curso",
+        "badgeLabel": "Cisco",
+        "caption": "Linux Essentials",
+        "date": "",
+        "credentialId": "",
+        "verifyUrl": "",
+        "badgeImage": ""
+    },
+    "cisco-linux-unhatched": {
+        "name": "NDG Linux Unhatched",
+        "issuer": "Cisco Networking Academy",
+        "type": "Curso",
+        "badgeLabel": "Cisco",
+        "caption": "Linux Unhatched",
+        "date": "",
+        "credentialId": "",
+        "verifyUrl": "",
+        "badgeImage": ""
+    },
+    "santander-digital": {
+        "name": "Introducción a las habilidades digitales",
+        "issuer": "Santander",
+        "type": "Curso",
+        "badgeLabel": "Santander",
+        "caption": "Habilidades digitales",
+        "date": "",
+        "credentialId": "",
+        "verifyUrl": "",
+        "badgeImage": ""
+    },
+    "bedu-android": {
+        "name": "Desarrollo móvil con Android",
+        "issuer": "Bedu",
+        "type": "Curso",
+        "badgeLabel": "Bedu",
+        "caption": "Android",
+        "date": "",
+        "credentialId": "",
+        "verifyUrl": "",
+        "badgeImage": ""
+    },
+    "scrumstudy-sfc": {
+        "name": "Fundamentos de SCRUM (SFC)",
+        "issuer": "SCRUMstudy",
+        "type": "Curso",
+        "badgeLabel": "Scrum",
+        "caption": "Scrum",
+        "date": "",
+        "credentialId": "",
+        "verifyUrl": "",
+        "badgeImage": ""
+    }
+}

@@ -244,7 +244,7 @@ ZOOMING EXPERIENCE CONTENT
 ============================== */
 .experience-timeline {
     position: absolute;
-    top: 24%;
+    top: 28%;
     left: 33%;
     width: 9%;
     height: 60%;
@@ -527,6 +527,24 @@ ZOOMING EXPERIENCE CONTENT
 .experience-back:hover {
     transform: scale(1.05);
 }
+/* Etiqueta de texto bajo el dibujo de Ada para que se entienda que regresa */
+.experience-back-label {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translateX(-50%);
+    margin-top: 2px;
+    padding: 2px 8px;
+    white-space: nowrap;
+    font-family: "Amaranth", sans-serif;
+    font-size: 11px;
+    line-height: 1.2;
+    color: #fde8b7;
+    background: #1B2662;
+    border: 1px solid #d6a84f;
+    border-radius: 6px;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+}
 
 .experience-back:focus {
     outline: none;
@@ -635,19 +653,1263 @@ ZOOMING EXPERIENCE CONTENT
 .tool-button:hover {
     transform: scale(1.05);
 }
-.tools-card-image {
-    position: absolute;   
-    height: 88vh;
-    width: auto;
-    object-fit: fill;   
+
+.zooming .workshop-tools {
+    visibility: hidden;
 }
-.tools-card {   
+.zooming ~ #help-container .help-button {
+    visibility: hidden;
+}
+
+/* ============================================================================
+ TOOL CARD
+ La tarjeta mantiene la proporción de toolsCard.png (1536x1024), así que todo
+ el contenido se posiciona en % de la propia tarjeta y no de la pantalla.
+=============================================================================== */
+.tools-view {
     position: absolute;
     inset: 0;
+    z-index: 20;
     display: flex;
     align-items: center;
     justify-content: center;
+}
+.tools-view[hidden] {
+    display: none;
+}
+.tools-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
     opacity: 0;
     transform: scale(0.9);
     transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.tools-view.visible .tools-stage {
+    opacity: 1;
+    transform: scale(1);
+}
+.tools-card {
+    position: relative;
+    height: min(68vh, 52vw);
+    aspect-ratio: 1536 / 1024;
+}
+.tools-card-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Botón invisible encima de la X dibujada en la tarjeta */
+.tools-close {
+    position: absolute;
+    top: 8.4%;
+    left: 88.6%;
+    width: 5.6%;
+    aspect-ratio: 1;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    z-index: 30;
+    transition: transform 0.2s ease;
+}
+.tools-close:hover {
+    transform: scale(1.1);
+}
+.tools-close:focus-visible {
+    outline: 2px solid #fde8b7;
+    outline-offset: 2px;
+}
+
+.tools-content {
+    position: absolute;
+    top: 19%;
+    left: 9%;
+    width: 82%;
+    height: 64%;
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    transition: opacity 0.2s ease;
+}
+.tools-content.changing {
+    opacity: 0;
+}
+
+/* ------------------------------
+   Encabezado: icono, nombre y categoría
+------------------------------ */
+.tool-header {
+    display: flex;
+    align-items: center;
+    gap: 3%;
+    padding-bottom: 2.5%;
+    border-bottom: 2px dashed rgba(139, 77, 40, 0.35);
+}
+.tool-summary-slot {
+    width: 13%;
+    flex-shrink: 0;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #8b4d28, #6f351d);
+    border: 3px solid #4a2618;
+    border-radius: 10px;
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.15),
+        0 3px 6px rgba(0,0,0,.3);
+}
+.tool-summary-icon {
+    width: 72%;
+    height: 72%;
+    object-fit: contain;
+}
+.tool-header-text {
+    min-width: 0;
+}
+.tool-summary-name {
+    display: inline-block;
+    margin: 0 10px 0 0;
+    font-family: "Bitcount Grid Double", system-ui;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-size: clamp(20px, 2.4vw, 34px);
+    line-height: 1.1;
+    color: #192157;
+    vertical-align: middle;
+}
+.tool-category {
+    display: inline-block;
+    padding: 2px 10px;
+    font-family: "Viga", sans-serif;
+    font-size: clamp(10px, 0.8vw, 12px);
+    text-transform: uppercase;
+    color: #1B2662;
+    background: rgba(27, 38, 98, 0.1);
+    border: 1px solid rgba(27, 38, 98, 0.4);
+    border-radius: 6px;
+    vertical-align: middle;
+}
+.tool-summary-description {
+    margin: 4px 0 0;
+    font-family: "Outfit", sans-serif;
+    font-weight: 300;
+    font-size: clamp(11px, 0.95vw, 14px);
+    color: #3a2418;
+}
+
+/* ------------------------------
+   Dos columnas: uso y participación
+------------------------------ */
+.tool-columns {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 5%;
+    padding-top: 2.5%;
+}
+.tool-usage,
+.tool-participation {
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+.tool-participation {
+    display: flex;
+    flex-direction: column;
+    border-left: 2px dashed rgba(139, 77, 40, 0.35);
+    padding-left: 6%;
+}
+.tools-content .content-info {
+    font-size: clamp(11px, 1vw, 15px);
+}
+.tool-note {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-top: 10px;
+    padding: 8px 10px;
+    background: rgba(59, 138, 140, 0.1);
+    border: 1px solid rgba(59, 138, 140, 0.35);
+    border-radius: 8px;
+}
+.tool-note-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+.tool-note p {
+    margin: 0;
+    font-family: "Outfit", sans-serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(10px, 0.9vw, 13px);
+    color: #2b3a3a;
+}
+.tool-highlights-list {
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.tool-highlights-list li {
+    position: relative;
+    padding: 3px 0 3px 22px;
+    font-family: "Outfit", sans-serif;
+    font-weight: 400;
+    font-size: clamp(11px, 0.95vw, 14px);
+    color: #192157;
+}
+.tool-highlights-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 15px;
+    height: 15px;
+    font-size: 10px;
+    line-height: 15px;
+    text-align: center;
+    color: #fde8b7;
+    background: #3b8a8c;
+    border-radius: 50%;
+}
+.tool-companies {
+    margin-top: auto;
+    padding-top: 8px;
+}
+.tool-companies[hidden] {
+    display: none;
+}
+.tool-companies-title {
+    margin: 0 0 6px;
+    font-family: "Viga", sans-serif;
+    font-weight: 400;
+    font-size: clamp(10px, 0.9vw, 13px);
+    color: #192157;
+}
+.tool-companies-list {
+    display: flex;
+    gap: 10px;
+}
+.tool-company {
+    width: clamp(26px, 2.4vw, 36px);
+    height: clamp(26px, 2.4vw, 36px);
+    object-fit: contain;
+}
+
+/* ------------------------------
+   Contador sobre la placa azul de abajo
+------------------------------ */
+.tools-pagination {
+    position: absolute;
+    top: 84%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 17%;
+    height: 6%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 30;
+}
+.tools-pagination-current {
+    font-family: "Amaranth", sans-serif;
+    font-size: clamp(12px, 1.1vw, 16px);
+    color: #fde8b7;
+}
+
+/* ------------------------------
+   Carrusel de herramientas
+------------------------------ */
+.tools-carousel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: min(calc(min(68vh, 52vw) * 1.5 * 0.9), 94vw);
+    padding: 8px 10px;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, #232c5c, #161d45);
+    border: 3px solid #8b4d28;
+    border-radius: 12px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+.tools-carousel-arrow {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border: 2px solid #d6a84f;
+    border-radius: 8px;
+    background: #1B2662;
+    color: #fde8b7;
+    font-family: "Amaranth", sans-serif;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+.tools-carousel-arrow:hover {
+    background: #2a4b7c;
+}
+.tools-carousel-track {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+.tools-carousel-track::-webkit-scrollbar {
+    display: none;
+}
+.carousel-tool {
+    flex: none;
+    width: 66px;
+    padding: 2px 0;
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    scroll-snap-align: center;
+    cursor: pointer;
+}
+.carousel-tool-slot {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #8b4d28, #6f351d);
+    border: 2px solid #4a2618;
+    border-radius: 8px;
+    opacity: 0.7;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.carousel-tool-slot img {
+    width: 72%;
+    height: 72%;
+    object-fit: contain;
+}
+.carousel-tool-name {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: "Viga", sans-serif;
+    font-size: 11px;
+    color: #c9c2b4;
+}
+.carousel-tool:hover .carousel-tool-slot {
+    opacity: 1;
+}
+.carousel-tool.active .carousel-tool-slot {
+    opacity: 1;
+    transform: scale(1.08);
+    border-color: #fde8b7;
+    box-shadow: 0 0 0 2px #d6a84f, 0 0 10px rgba(253, 232, 183, 0.6);
+}
+.carousel-tool.active .carousel-tool-name {
+    color: #fde8b7;
+}
+.carousel-tool:focus-visible {
+    outline: 2px solid #fde8b7;
+    border-radius: 6px;
+}
+
+/* ------------------------------
+   Ada acompañando la tarjeta y botón de regreso
+------------------------------ */
+.tools-guide {
+    position: absolute;
+    left: 64px;
+    bottom: 4vh;
+    width: max(150px, calc((100vw - min(68vh, 52vw) * 1.5) / 2 - 80px));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+}
+.tools-guide-bubble {
+    max-width: 210px;
+    padding: 10px 12px;
+    background: #fdf3dc;
+    border: 3px solid #4a2618;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+.tools-guide-title {
+    margin: 0 0 4px;
+    font-family: "Viga", sans-serif;
+    font-size: 14px;
+    color: #192157;
+}
+.tools-guide-text {
+    margin: 0;
+    font-family: "Outfit", sans-serif;
+    font-weight: 300;
+    font-size: 13px;
+    color: #2b1c12;
+}
+.tools-guide-character {
+    height: min(42vh, 360px);
+    width: auto;
+    margin-top: 8px;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+@media (max-width: 1280px) {
+    .tools-guide {
+        display: none;
+    }
+}
+.tools-return {
+    position: absolute;
+    right: 3vw;
+    bottom: 4vh;
+    min-height: 44px;
+    padding: 6px 18px;
+    border: 2px solid #d6a84f;
+    border-radius: 10px;
+    background: #1B2662;
+    color: #fde8b7;
+    font-family: "Amaranth", sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+.tools-return:hover {
+    background: #2a4b7c;
+}
+
+/* ============================================================================
+ CERTIFICACIONES
+ El detalle se abre dentro del mismo tablero, sin zoom ni cambio de escena.
+=============================================================================== */
+.workshop-certs {
+    position: absolute;
+    top: 47%;
+    right: 12%;
+    width: 29%;
+}
+.zooming .workshop-certs,
+.zooming .workshop-header {
+    visibility: hidden;
+}
+.certs-board {
+    width: 100%;
+    display: block;
+}
+.certs-title {
+    position: absolute;
+    top: 4.7%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    white-space: nowrap;
+    font-family: "Amaranth", sans-serif;
+    font-size: 14px;
+    color: #fde8b7;
+}
+.certs-paper {
+    position: absolute;
+    top: 17%;
+    left: 9%;
+    width: 82%;
+    height: 68%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.certs-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 6px;
+}
+.certs-tabs[hidden],
+.detail-open .certs-tabs {
+    display: none;
+}
+.certs-tab {
+    padding: 2px 12px;
+    border: 2px solid #7a4a26;
+    border-radius: 6px;
+    background: transparent;
+    color: #7a4a26;
+    font-family: "Amaranth", sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+}
+.certs-tab[aria-selected="true"] {
+    background: #7a4a26;
+    color: #fde8b7;
+}
+.certs-tab:focus-visible {
+    outline: 2px solid #1B2662;
+    outline-offset: 2px;
+}
+.certs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px 4px;
+    width: 100%;
+}
+.certs-grid.few {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+}
+.certs-grid[hidden] {
+    display: none;
+}
+.cert-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 2px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    min-width: 0;
+}
+.certs-grid.few .cert-button {
+    width: 92px;
+}
+.cert-button:hover .cert-frame {
+    transform: translateY(-2px) rotate(-1.5deg);
+}
+.cert-button:focus-visible {
+    outline: 2px solid #1B2662;
+    border-radius: 6px;
+}
+.cert-caption {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: "Outfit", sans-serif;
+    font-size: 10px;
+    color: #5a4535;
+}
+
+/* Marco de madera y papel: mantiene las insignias oficiales dentro del estilo cozy */
+.cert-frame {
+    width: clamp(44px, 3.4vw, 54px);
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3e6c8;
+    border: 3px solid #7a4a26;
+    border-radius: 5px;
+    box-shadow:
+        inset 0 0 0 2px #d6b98a,
+        inset 0 0 8px rgba(122, 74, 38, 0.25),
+        0 2px 3px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease;
+}
+.certs-grid.few .cert-frame {
+    width: clamp(58px, 4.6vw, 72px);
+}
+.cert-frame-image {
+    width: 84%;
+    height: 84%;
+    object-fit: contain;
+    filter: saturate(0.85) sepia(0.08);
+}
+.cert-frame-large {
+    width: clamp(64px, 5vw, 80px);
+}
+
+/* Insignia hexagonal de los cursos sin imagen oficial */
+.cert-badge {
+    --badge-color: #1B2662;
+    position: relative;
+    width: 78%;
+    aspect-ratio: 1 / 1.1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: #b98a4a;
+}
+.cert-badge::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    clip-path: inherit;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--badge-color) 78%, #f3e6c8), var(--badge-color));
+}
+.cert-badge-label {
+    position: relative;
+    max-width: 92%;
+    overflow: hidden;
+    font-family: "Viga", sans-serif;
+    font-size: clamp(7px, 0.55vw, 9px);
+    color: #fdf3dc;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.4);
+}
+.cert-badge-label.long {
+    font-size: clamp(6px, 0.45vw, 7px);
+    letter-spacing: -0.2px;
+}
+.cert-frame-large .cert-badge-label {
+    font-size: clamp(9px, 0.75vw, 12px);
+}
+.certs-hint {
+    margin: 8px 0 0;
+    font-family: "Amaranth", sans-serif;
+    font-size: 12px;
+    color: #6b5745;
+}
+.certs-hint[hidden] {
+    display: none;
+}
+
+.cert-detail {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 6px 28px 6px 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    animation: cert-in 0.25s ease;
+}
+.cert-detail[hidden] {
+    display: none;
+}
+@keyframes cert-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+.cert-detail-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 28px;
+    height: 28px;
+    border: 2px solid #4a2618;
+    border-radius: 6px;
+    background: #fdf3dc;
+    color: #4a2618;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+.cert-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.cert-detail-name {
+    margin: 0;
+    font-family: "Viga", sans-serif;
+    font-weight: 400;
+    font-size: clamp(13px, 1.1vw, 16px);
+    color: #192157;
+}
+.cert-detail-issuer,
+.cert-detail-date {
+    margin: 2px 0 0;
+    font-family: "Outfit", sans-serif;
+    font-size: 12px;
+    color: #5a4535;
+}
+.cert-detail-date[hidden],
+.cert-detail-credential[hidden],
+.cert-detail-link[hidden] {
+    display: none;
+}
+.cert-detail-credential {
+    padding-top: 6px;
+    border-top: 2px dashed rgba(139, 77, 40, 0.35);
+    text-align: center;
+}
+.cert-detail-label {
+    margin: 0;
+    font-family: "Outfit", sans-serif;
+    font-size: 11px;
+    color: #5a4535;
+}
+.cert-detail-code {
+    display: inline-block;
+    margin: 4px 0 0;
+    padding: 2px 10px;
+    font-family: "Outfit", monospace;
+    font-size: 13px;
+    color: #192157;
+    border: 1px solid #c8b89a;
+    border-radius: 6px;
+}
+.cert-detail-link {
+    align-self: center;
+    font-family: "Amaranth", sans-serif;
+    font-size: 13px;
+    color: #1B2662;
+}
+.cert-detail.sliding .cert-detail-header,
+.cert-detail.sliding .cert-detail-credential {
+    animation: cert-slide 0.3s ease;
+}
+@keyframes cert-slide {
+    from { opacity: 0; transform: translateX(14px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+.cert-detail-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.cert-nav-button {
+    width: 30px;
+    height: 30px;
+    border: 2px solid #7a4a26;
+    border-radius: 6px;
+    background: #fdf3dc;
+    color: #7a4a26;
+    font-family: "Amaranth", sans-serif;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+.cert-nav-button[hidden] {
+    display: none;
+}
+.cert-nav-button:hover {
+    background: #7a4a26;
+    color: #fde8b7;
+}
+.cert-counter {
+    font-family: "Amaranth", sans-serif;
+    font-size: 13px;
+    color: #5a4535;
+}
+
+/* ============================================================================
+ ADA EN SU ESCRITORIO
+ Al abrir la ayuda "se levanta": el escritorio con Ada se desvanece hacia arriba
+ mientras Ada de pie aparece en la guía; al cerrar regresa a sentarse.
+=============================================================================== */
+.ada-desk {
+    position: absolute;
+    left: 23%;
+    bottom: 0;
+    width: min(35%, 76vh);
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: opacity 0.35s ease, transform 0.35s ease, filter 0.2s ease;
+}
+.ada-desk-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+}
+.ada-desk:hover {
+    filter: brightness(1.06);
+}
+.ada-desk:focus-visible {
+    outline: 3px solid #fde8b7;
+    outline-offset: 4px;
+    border-radius: 12px;
+}
+.help-open .ada-desk {
+    opacity: 0;
+    transform: translateY(-14px);
+    pointer-events: none;
+}
+.zooming .ada-desk {
+    visibility: hidden;
+}
+
+/* ============================================================================
+ ANIMACIONES COZY
+ Capa muy sutil, con pasos cortados (steps) para que se sienta de videojuego
+ de pixel art. Solo se mueven unas cuantas cosas: las luces, el polvito de la
+ ventana, la enredadera del escritorio, el vapor del café y Ada parpadeando.
+=============================================================================== */
+.workshop-background {
+    position: relative;
+    overflow: hidden;
+}
+/* Ocupa exactamente lo mismo que workshop_base.png con object-fit: cover */
+.scene-fx {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100vw, 150vh);
+    height: max(66.667vw, 100vh);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+.fx-glow {
+    position: absolute;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 220, 150, 0.42) 0%, rgba(255, 196, 120, 0.16) 38%, transparent 70%);
+    animation: fx-flicker 7s steps(1, end) infinite;
+}
+.fx-glow-ceiling {
+    left: 38.8%;
+    top: 8.4%;
+    width: 9%;
+    animation-duration: 9s;
+}
+.fx-glow-lantern {
+    left: 87.2%;
+    top: 24.9%;
+    width: 7%;
+    animation-delay: -3s;
+}
+@keyframes fx-flicker {
+    0%, 100% { opacity: 0.85; }
+    38% { opacity: 0.95; }
+    40% { opacity: 0.5; }
+    41% { opacity: 0.9; }
+    43% { opacity: 0.6; }
+    44% { opacity: 0.88; }
+    76% { opacity: 0.8; }
+    77% { opacity: 0.92; }
+}
+.fx-mote {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 0.22%;
+    aspect-ratio: 1;
+    background: #fff4d6;
+    box-shadow: 0 0 4px rgba(255, 244, 214, 0.8);
+    opacity: 0;
+    animation: fx-mote 12s steps(24, end) var(--delay) infinite;
+}
+@keyframes fx-mote {
+    0% { transform: translate(0, 0); opacity: 0; }
+    15% { opacity: 0.8; }
+    70% { opacity: 0.5; }
+    100% { transform: translate(900%, 2200%); opacity: 0; }
+}
+
+/* Escritorio de Ada: todo en % de Sentada.png (1402x1122) */
+.desk-fx {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+/* La enredadera original se esconde con una máscara y se dibuja aparte para que se mueva */
+.ada-desk-image {
+    -webkit-mask-image: url("../../assets/images/TallerModule/Animations/desk_mask.png");
+    mask-image: url("../../assets/images/TallerModule/Animations/desk_mask.png");
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+}
+.fx-vine {
+    position: absolute;
+    left: 92.44%;
+    top: 62.39%;
+    width: 7.56%;
+    height: auto;
+    transform-origin: 46% 0;
+    animation: fx-sway 5s steps(5, end) infinite alternate;
+}
+@keyframes fx-sway {
+    from { transform: rotate(-1.8deg); }
+    to { transform: rotate(1.8deg); }
+}
+.fx-desk-lamp {
+    position: absolute;
+    left: 27%;
+    top: 31%;
+    width: 22%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 224, 160, 0.35) 0%, rgba(255, 204, 130, 0.12) 40%, transparent 70%);
+    animation: fx-flicker 11s steps(1, end) -5s infinite;
+}
+.fx-steam {
+    position: absolute;
+    left: 65.5%;
+    top: 44%;
+    width: 1.1%;
+    aspect-ratio: 1;
+    background: rgba(245, 232, 215, 0.8);
+    opacity: 0;
+    animation: fx-steam 3.9s steps(8, end) var(--delay) infinite;
+}
+@keyframes fx-steam {
+    0% { transform: translate(0, 0); opacity: 0; }
+    20% { opacity: 0.7; }
+    100% { transform: translate(calc(var(--drift, 1) * 120%), -900%); opacity: 0; }
+}
+/* Párpado del color de la piel con una línea de ojo cerrado */
+.fx-blink {
+    position: absolute;
+    width: 2.6%;
+    height: 4.4%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #ffbb83;
+    opacity: 0;
+    animation: fx-blink 6.5s steps(1, end) 2s infinite;
+}
+.fx-blink::after {
+    content: "";
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    top: 35%;
+    height: 30%;
+    border-bottom: 2px solid #24150d;
+    border-radius: 0 0 50% 50%;
+}
+.fx-blink-left {
+    left: 44.72%;
+    top: 27.54%;
+}
+.fx-blink-right {
+    left: 50.46%;
+    top: 26.87%;
+}
+@keyframes fx-blink {
+    0%, 95.5%, 100% { opacity: 0; }
+    94% { opacity: 1; }
+}
+
+/* Con una tarjeta abierta el fondo va borroso: pausamos la capa para no gastar de más */
+.zooming .scene-fx,
+.help-open .scene-fx,
+.zooming .desk-fx,
+.help-open .desk-fx {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fx-glow,
+    .fx-desk-lamp,
+    .fx-vine {
+        animation: none;
+    }
+    .fx-mote,
+    .fx-steam,
+    .fx-blink {
+        display: none;
+    }
+}
+
+/* ============================================================================
+ RESPONSIVE
+ En pantallas angostas el Taller deja de ser una escena fija: los tableros se
+ apilan, la página hace scroll y las tarjetas se vuelven paneles de papel.
+=============================================================================== */
+@media (max-width: 1100px) {
+    html,
+    body {
+        height: auto;
+    }
+    body {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+    .workshop-container {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+        padding: 14px 0 110px;
+        box-sizing: border-box;
+    }
+    .workshop-background {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+    }
+    .zooming .workshop-background {
+        transform: none;
+    }
+    .ada-desk {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        width: min(92vw, 460px);
+        order: 1;
+    }
+    .workshop-trajectory,
+    .workshop-tools,
+    .workshop-certs {
+        order: 2;
+    }
+    .zooming .ada-desk {
+        visibility: hidden;
+    }
+    .workshop-header,
+    .workshop-trajectory,
+    .workshop-tools,
+    .workshop-certs {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        width: min(92vw, 460px);
+    }
+    .workshop-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .workshop-title-box {
+        width: auto;
+        padding-right: 64px;
+    }
+    .title-icon {
+        width: 40px;
+        right: 14px;
+    }
+    body {
+        background: #2b1c12;
+    }
+    .trajectory-company:first-child,
+    .trajectory-company:nth-child(2) {
+        width: 36%;
+    }
+    .trajectory-company:nth-child(2) {
+        left: 58%;
+    }
+    .cert-frame {
+        width: 40px;
+        border-width: 2px;
+    }
+    .certs-grid.few .cert-frame {
+        width: 54px;
+    }
+    .cert-frame-large {
+        width: 54px;
+    }
+    .certs-paper {
+        top: 15%;
+        height: 72%;
+    }
+    .certs-tabs {
+        margin-bottom: 4px;
+    }
+    .certs-tab {
+        font-size: 11px;
+        padding: 1px 10px;
+    }
+    .certs-grid {
+        gap: 4px 2px;
+    }
+    .cert-caption {
+        font-size: 9px;
+    }
+    .certs-hint {
+        display: none;
+    }
+    .cert-detail {
+        gap: 4px;
+    }
+    .cert-badge-label {
+        font-size: 9px;
+    }
+    .zooming .workshop-header,
+    .zooming .workshop-trajectory,
+    .zooming .workshop-tools,
+    .zooming .workshop-certs {
+        visibility: hidden;
+    }
+
+    /* Vistas abiertas: ocupan la pantalla y hacen scroll */
+    .experience-view,
+    .tools-view {
+        position: fixed;
+        inset: 0;
+        overflow-y: auto;
+        background: rgba(20, 14, 10, 0.55);
+    }
+    .tools-view {
+        display: block;
+        padding: 16px 0 90px;
+    }
+
+    /* Tarjeta de herramienta como panel de papel */
+    .tools-stage {
+        width: 94vw;
+        margin: 0 auto;
+    }
+    .tools-card {
+        width: 100%;
+        height: auto;
+        aspect-ratio: auto;
+        box-sizing: border-box;
+        padding: 18px 16px 14px;
+        background: #f6ead2;
+        border: 8px solid #7a3e1d;
+        border-radius: 14px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+    }
+    .tools-card-image {
+        display: none;
+    }
+    .tools-close {
+        top: 8px;
+        left: auto;
+        right: 8px;
+        width: 36px;
+        border: 2px solid #4a2618;
+        border-radius: 8px;
+        background: #fdf3dc;
+    }
+    .tools-close::before {
+        content: "×";
+        font-size: 24px;
+        line-height: 1;
+        color: #4a2618;
+    }
+    .tools-content {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+    .tool-header {
+        padding-right: 40px;
+    }
+    .tool-summary-slot {
+        width: 64px;
+    }
+    .tool-columns {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .tool-participation {
+        border-left: none;
+        padding-left: 0;
+        border-top: 2px dashed rgba(139, 77, 40, 0.35);
+        padding-top: 12px;
+    }
+    .tools-content .content-info,
+    .tool-highlights-list li,
+    .tool-summary-description {
+        font-size: 15px;
+    }
+    .tool-note p {
+        font-size: 14px;
+    }
+    .tools-pagination {
+        position: static;
+        transform: none;
+        width: auto;
+        height: auto;
+        margin-top: 10px;
+    }
+    .tools-pagination-current {
+        color: #5a4535;
+    }
+    .tools-carousel {
+        width: 100%;
+    }
+    .tools-return {
+        position: fixed;
+        left: 50%;
+        right: auto;
+        bottom: 16px;
+        transform: translateX(-50%);
+        z-index: 40;
+    }
+
+    /* Tarjeta de experiencia como panel de papel */
+    .experience-card {
+        position: relative;
+        inset: auto;
+        display: block;
+        width: 94vw;
+        margin: 16px auto 24px;
+        box-sizing: border-box;
+        padding: 70px 16px 16px;
+        background: #f6ead2;
+        border: 8px solid #1B2662;
+        border-radius: 14px;
+    }
+    .experience-card-image {
+        display: none;
+    }
+    .experience-back {
+        top: 6px;
+        left: 8px;
+        width: 64px;
+        height: 56px;
+    }
+    .experience-back-label {
+        left: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+        margin: 0 0 0 6px;
+        font-size: 13px;
+        padding: 4px 10px;
+    }
+    .experience-timeline {
+        position: static;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+    .timeline-item {
+        width: auto;
+    }
+    .timeline-item:not(:last-child)::after {
+        display: none;
+    }
+    .experience-content {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+    .experience-scroll {
+        overflow: visible;
+    }
+    .technologies-viewport {
+        width: auto;
+        flex: 1;
+    }
+    .experience-pagination {
+        position: static;
+        transform: none;
+        margin-top: 12px;
+    }
+}
+
+@media (max-width: 1100px) and (min-width: 700px) {
+    .tool-columns {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .tool-participation {
+        border-top: none;
+        padding-top: 0;
+        border-left: 2px dashed rgba(139, 77, 40, 0.35);
+        padding-left: 5%;
+    }
 }

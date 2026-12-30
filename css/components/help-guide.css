@@ -1,0 +1,328 @@
+/* ============================================================================
+ HELP GUIDE
+ Botón de ayuda y recorrido guiado con el personaje de cada sección.
+=============================================================================== */
+.help-button {
+    position: fixed;
+    top: 14px;
+    right: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px 6px 6px;
+    border: 2px solid #d6a84f;
+    border-radius: 14px;
+    background: #192157;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    z-index: 40;
+    transition: transform 0.2s ease;
+}
+.help-button:hover {
+    transform: scale(1.04);
+}
+.help-button:focus-visible {
+    outline: 3px solid #fde8b7;
+    outline-offset: 2px;
+}
+.help-button-icon {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+.help-button-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+.help-button-title {
+    font-family: "Viga", sans-serif;
+    font-size: 15px;
+    color: #fde8b7;
+}
+.help-button-subtitle {
+    font-family: "Outfit", sans-serif;
+    font-size: 12px;
+    color: #c9c2b4;
+}
+
+/* Brilla hasta que el visitante la abre por primera vez */
+.help-button-new {
+    animation: help-pulse 1.6s ease-in-out infinite;
+}
+@keyframes help-pulse {
+    0%, 100% { box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(253, 232, 183, 0.7); }
+    50% { box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35), 0 0 0 8px rgba(253, 232, 183, 0); }
+}
+
+.help-guide {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.help-guide[hidden] {
+    display: none;
+}
+.help-guide.visible {
+    opacity: 1;
+}
+/* En los pasos para practicar, los clics pasan a lo que está detrás */
+.help-guide.interactive,
+.help-guide.waiting {
+    pointer-events: none;
+}
+.help-guide.interactive .help-bubble {
+    pointer-events: auto;
+}
+/* Borde punteado alrededor de lo que se puede tocar en los pasos para practicar */
+.help-spotlight::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border: 2px dashed #fde8b7;
+    border-radius: 16px;
+    opacity: 0;
+}
+.help-guide.interactive .help-spotlight::after {
+    opacity: 1;
+}
+.help-try {
+    margin: 8px 0 0;
+    padding: 6px 8px;
+    font-family: "Amaranth", sans-serif;
+    font-size: 13px;
+    color: #4c6b4a;
+    background: rgba(76, 107, 74, 0.1);
+    border: 1px dashed rgba(76, 107, 74, 0.5);
+    border-radius: 6px;
+}
+.help-try[hidden] {
+    display: none;
+}
+
+/* Pasos dentro de una tarjeta: solo la burbuja, sin el personaje */
+.help-companion.compact .help-character {
+    display: none;
+}
+.help-companion.compact .help-bubble {
+    margin-bottom: 0;
+}
+.help-companion.compact .help-bubble::before {
+    display: none;
+}
+.help-companion.compact[style*="top"] {
+    bottom: auto;
+}
+.help-companion.compact.wide-target {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: 24px;
+}
+.help-companion.compact.wide-target.place-top {
+    top: 24px;
+    bottom: auto;
+}
+/* La guía "se levanta" del escritorio al abrir la ayuda */
+.help-guide.visible .help-character {
+    animation: help-rise 0.55s ease 0.15s both;
+}
+@keyframes help-rise {
+    from { opacity: 0; transform: translateY(40px) scale(0.94); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* El resaltado es un hueco: la sombra gigante oscurece todo lo demás */
+.help-spotlight {
+    position: fixed;
+    border-radius: 12px;
+    box-shadow:
+        0 0 0 3px #fde8b7,
+        0 0 0 9999px rgba(20, 14, 10, 0.68);
+    transition: top 0.35s ease, left 0.35s ease, width 0.35s ease, height 0.35s ease;
+    pointer-events: none;
+}
+.help-spotlight.empty {
+    top: 50% !important;
+    left: 50% !important;
+    width: 0 !important;
+    height: 0 !important;
+    box-shadow: 0 0 0 9999px rgba(20, 14, 10, 0.68);
+}
+
+.help-companion {
+    position: fixed;
+    bottom: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: min(640px, 94vw);
+    transition: left 0.35s ease, right 0.35s ease;
+}
+.help-companion.right {
+    right: 3vw;
+}
+.help-companion.left {
+    left: 3vw;
+}
+.help-companion.center {
+    left: 50%;
+    transform: translateX(-50%);
+}
+.help-character {
+    height: min(58vh, 460px);
+    width: auto;
+    flex-shrink: 0;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+
+.help-bubble {
+    position: relative;
+    align-self: center;
+    margin-bottom: 12vh;
+    width: min(340px, 60vw);
+    padding: 16px 18px 14px;
+    background: #fdf3dc;
+    border: 3px solid #4a2618;
+    border-radius: 12px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+    color: #192157;
+}
+/* Piquito de la burbuja apuntando hacia el personaje */
+.help-bubble::before {
+    content: "";
+    position: absolute;
+    left: -14px;
+    top: 40%;
+    border-width: 10px 14px 10px 0;
+    border-style: solid;
+    border-color: transparent #4a2618 transparent transparent;
+}
+.help-section {
+    margin: 0;
+    font-family: "Amaranth", sans-serif;
+    font-size: 13px;
+    color: #8b4d28;
+}
+.help-title {
+    margin: 2px 0 6px;
+    font-family: "Viga", sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+}
+.help-text {
+    margin: 0;
+    font-family: "Outfit", sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.45;
+    color: #2b1c12;
+}
+.help-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 14px;
+}
+.help-step {
+    margin-right: auto;
+    font-family: "Amaranth", sans-serif;
+    font-size: 14px;
+    color: #8b7763;
+}
+.help-action {
+    min-height: 36px;
+    padding: 4px 14px;
+    border: 2px solid #1B2662;
+    border-radius: 8px;
+    background: #1B2662;
+    color: #fde8b7;
+    font-family: "Amaranth", sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+.help-action:hover {
+    transform: translateY(-1px);
+}
+.help-action:focus-visible,
+.help-close:focus-visible {
+    outline: 2px solid #8b4d28;
+    outline-offset: 2px;
+}
+.help-action-secondary {
+    background: transparent;
+    color: #1B2662;
+}
+.help-action[hidden] {
+    display: none;
+}
+.help-close {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    border: none;
+    background: none;
+    font-size: 24px;
+    line-height: 1;
+    color: #4a2618;
+    cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .help-button-new { animation: none; }
+    .help-guide, .help-spotlight, .help-companion { transition: none; }
+    .help-guide.visible .help-character { animation: none; }
+}
+
+/* Celular y tablet: va al final para ganarle a las reglas de escritorio */
+@media (max-width: 1100px) {
+    .help-button {
+        top: auto;
+        bottom: 16px;
+        right: 14px;
+        padding: 4px;
+        border-radius: 50%;
+    }
+    .help-button-text {
+        display: none;
+    }
+    .help-character {
+        height: min(34vh, 260px);
+    }
+    .help-companion {
+        flex-direction: column;
+        align-items: center;
+    }
+    .help-companion.left,
+    .help-companion.right,
+    .help-companion.center {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+    }
+    .help-bubble {
+        order: -1;
+        margin-bottom: 0;
+        width: min(340px, 90vw);
+    }
+    .help-bubble::before {
+        display: none;
+    }
+    /* Con un elemento resaltado solo queda la burbuja, lejos del elemento */
+    .help-companion.has-target .help-character {
+        display: none;
+    }
+    .help-companion.has-target {
+        bottom: 16px;
+    }
+    .help-companion.place-top {
+        top: 70px;
+        bottom: auto;
+    }
+}
