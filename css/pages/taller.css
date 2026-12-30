@@ -1442,6 +1442,181 @@ ZOOMING EXPERIENCE CONTENT
 }
 
 /* ============================================================================
+ ANIMACIONES COZY
+ Capa muy sutil, con pasos cortados (steps) para que se sienta de videojuego
+ de pixel art. Solo se mueven unas cuantas cosas: las luces, el polvito de la
+ ventana, la enredadera del escritorio, el vapor del café y Ada parpadeando.
+=============================================================================== */
+.workshop-background {
+    position: relative;
+    overflow: hidden;
+}
+/* Ocupa exactamente lo mismo que workshop_base.png con object-fit: cover */
+.scene-fx {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100vw, 150vh);
+    height: max(66.667vw, 100vh);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+.fx-glow {
+    position: absolute;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 220, 150, 0.42) 0%, rgba(255, 196, 120, 0.16) 38%, transparent 70%);
+    animation: fx-flicker 7s steps(1, end) infinite;
+}
+.fx-glow-ceiling {
+    left: 38.8%;
+    top: 8.4%;
+    width: 9%;
+    animation-duration: 9s;
+}
+.fx-glow-lantern {
+    left: 87.2%;
+    top: 24.9%;
+    width: 7%;
+    animation-delay: -3s;
+}
+@keyframes fx-flicker {
+    0%, 100% { opacity: 0.85; }
+    38% { opacity: 0.95; }
+    40% { opacity: 0.5; }
+    41% { opacity: 0.9; }
+    43% { opacity: 0.6; }
+    44% { opacity: 0.88; }
+    76% { opacity: 0.8; }
+    77% { opacity: 0.92; }
+}
+.fx-mote {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 0.22%;
+    aspect-ratio: 1;
+    background: #fff4d6;
+    box-shadow: 0 0 4px rgba(255, 244, 214, 0.8);
+    opacity: 0;
+    animation: fx-mote 12s steps(24, end) var(--delay) infinite;
+}
+@keyframes fx-mote {
+    0% { transform: translate(0, 0); opacity: 0; }
+    15% { opacity: 0.8; }
+    70% { opacity: 0.5; }
+    100% { transform: translate(900%, 2200%); opacity: 0; }
+}
+
+/* Escritorio de Ada: todo en % de Sentada.png (1402x1122) */
+.desk-fx {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+/* La enredadera original se esconde con una máscara y se dibuja aparte para que se mueva */
+.ada-desk-image {
+    -webkit-mask-image: url("../../assets/images/TallerModule/Animations/desk_mask.png");
+    mask-image: url("../../assets/images/TallerModule/Animations/desk_mask.png");
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+}
+.fx-vine {
+    position: absolute;
+    left: 92.44%;
+    top: 62.39%;
+    width: 7.56%;
+    height: auto;
+    transform-origin: 46% 0;
+    animation: fx-sway 5s steps(5, end) infinite alternate;
+}
+@keyframes fx-sway {
+    from { transform: rotate(-1.8deg); }
+    to { transform: rotate(1.8deg); }
+}
+.fx-desk-lamp {
+    position: absolute;
+    left: 27%;
+    top: 31%;
+    width: 22%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 224, 160, 0.35) 0%, rgba(255, 204, 130, 0.12) 40%, transparent 70%);
+    animation: fx-flicker 11s steps(1, end) -5s infinite;
+}
+.fx-steam {
+    position: absolute;
+    left: 65.5%;
+    top: 44%;
+    width: 1.1%;
+    aspect-ratio: 1;
+    background: rgba(245, 232, 215, 0.8);
+    opacity: 0;
+    animation: fx-steam 3.9s steps(8, end) var(--delay) infinite;
+}
+@keyframes fx-steam {
+    0% { transform: translate(0, 0); opacity: 0; }
+    20% { opacity: 0.7; }
+    100% { transform: translate(calc(var(--drift, 1) * 120%), -900%); opacity: 0; }
+}
+/* Párpado del color de la piel con una línea de ojo cerrado */
+.fx-blink {
+    position: absolute;
+    width: 2.6%;
+    height: 4.4%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #ffbb83;
+    opacity: 0;
+    animation: fx-blink 6.5s steps(1, end) 2s infinite;
+}
+.fx-blink::after {
+    content: "";
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    top: 35%;
+    height: 30%;
+    border-bottom: 2px solid #24150d;
+    border-radius: 0 0 50% 50%;
+}
+.fx-blink-left {
+    left: 44.72%;
+    top: 27.54%;
+}
+.fx-blink-right {
+    left: 50.46%;
+    top: 26.87%;
+}
+@keyframes fx-blink {
+    0%, 95.5%, 100% { opacity: 0; }
+    94% { opacity: 1; }
+}
+
+/* Con una tarjeta abierta el fondo va borroso: pausamos la capa para no gastar de más */
+.zooming .scene-fx,
+.help-open .scene-fx,
+.zooming .desk-fx,
+.help-open .desk-fx {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fx-glow,
+    .fx-desk-lamp,
+    .fx-vine {
+        animation: none;
+    }
+    .fx-mote,
+    .fx-steam,
+    .fx-blink {
+        display: none;
+    }
+}
+
+/* ============================================================================
  RESPONSIVE
  En pantallas angostas el Taller deja de ser una escena fija: los tableros se
  apilan, la página hace scroll y las tarjetas se vuelven paneles de papel.

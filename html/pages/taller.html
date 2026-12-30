@@ -17,6 +17,16 @@
         <div class="workshop-container">        
             <div class="workshop-background">
                 <img src="../../assets/images/TallerModule/workshop_base.png" class="workshop-base">
+                <!-- Capa de animaciones del fondo: misma escala que la imagen -->
+                <div class="scene-fx" aria-hidden="true">
+                    <span class="fx-glow fx-glow-ceiling"></span>
+                    <span class="fx-glow fx-glow-lantern"></span>
+                    <span class="fx-mote" style="--x: 7%; --y: 18%; --delay: 0s"></span>
+                    <span class="fx-mote" style="--x: 11%; --y: 26%; --delay: 2.5s"></span>
+                    <span class="fx-mote" style="--x: 9%; --y: 34%; --delay: 5s"></span>
+                    <span class="fx-mote" style="--x: 13%; --y: 15%; --delay: 7.5s"></span>
+                    <span class="fx-mote" style="--x: 6%; --y: 29%; --delay: 9.5s"></span>
+                </div>
             </div>
             <div class="workshop-header">
                 <div class="workshop-title-box">                    
@@ -110,6 +120,16 @@
             </div>
             <button class="ada-desk" id="ada-desk" aria-label="Pregúntale a Ada cómo funciona el Taller" title="Pregúntale a Ada">
                 <img src="../../assets/images/TallerModule/Ada_Character/Sentada.png" class="ada-desk-image" alt="Ada trabajando en su escritorio">
+                <!-- Capa de animaciones del escritorio: en % de Sentada.png -->
+                <span class="desk-fx" aria-hidden="true">
+                    <span class="fx-desk-lamp"></span>
+                    <img src="../../assets/images/TallerModule/Animations/desk_vine.png" class="fx-vine" alt="">
+                    <span class="fx-steam" style="--delay: 0s"></span>
+                    <span class="fx-steam" style="--delay: 1.3s; --drift: -1"></span>
+                    <span class="fx-steam" style="--delay: 2.6s"></span>
+                    <span class="fx-blink fx-blink-left"></span>
+                    <span class="fx-blink fx-blink-right"></span>
+                </span>
             </button>
             <div class="workshop-certs" id="workshop-certs">
                 <img src="../../assets/images/TallerModule/certs_board.png" class="certs-board" alt="">
