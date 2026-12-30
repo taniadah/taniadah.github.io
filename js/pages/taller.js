@@ -20,7 +20,9 @@ import {
     TOOLS_ICONS,
     VISIBLE_TOOLS,
     TOOL_CATEGORIES,
-    CERT_ISSUER_COLORS
+    CERT_ISSUER_COLORS,
+    CERT_TYPES,
+    MONTHS
 } from "../constants/constanst_taller.js";
 
 
@@ -68,6 +70,11 @@ const certDetailDate = document.getElementById("cert-detail-date");
 const certDetailCredential = document.getElementById("cert-detail-credential");
 const certDetailCode = document.getElementById("cert-detail-code");
 const certDetailLink = document.getElementById("cert-detail-link");
+const certTabs = document.querySelectorAll(".certs-tab");
+const certPrevious = document.getElementById("cert-previous");
+const certNext = document.getElementById("cert-next");
+const certCounter = document.getElementById("cert-counter");
+const adaDesk = document.getElementById("ada-desk");
 const previousTool = document.getElementById("previous-tool");
 const nextTool = document.getElementById("next-tool");
 let currentTechnologyPage = 0;
@@ -81,6 +88,9 @@ let currentToolIndex = 0;
 let lastToolButton = null;
 let certificationsData = {};
 let lastCertButton = null;
+let currentCertGroup = "certificacion";
+let certGroupKeys = [];
+let currentCertIndex = 0;
 
 fetch("../../data/experiences.json")
     .then(response => response.json())
@@ -113,7 +123,9 @@ fetch("../../data/certifications.json")
     .then(response => response.json())
     .then(certifications => {
         certificationsData = certifications;
-        renderCertifications();
+        const hasCertifications = Object.values(certifications)
+            .some(cert => CERT_TYPES.includes(cert.type));
+        selectCertGroup(hasCertifications ? "certificacion" : "curso");
     });
 
 technologyPrevious.addEventListener("click", () => {
@@ -555,8 +567,14 @@ nextTool.addEventListener("click", () => moveTool(1));
 
 document.addEventListener("keydown", event => {
     if (toolsView.hidden) {
-        if (event.key === "Escape" && !certDetail.hidden) {
-            closeCertification();
+        if (!certDetail.hidden && document.body.classList.contains("help-open") === false) {
+            if (event.key === "Escape") {
+                closeCertification();
+            } else if (event.key === "ArrowLeft") {
+                moveCertification(-1);
+            } else if (event.key === "ArrowRight") {
+                moveCertification(1);
+            }
         }
         return;
     }
@@ -570,13 +588,44 @@ document.addEventListener("keydown", event => {
 });
 
 /**
- * Pinta las insignias del tablero de certificaciones.
+ * Indica si una certificación va en la pestaña "Certificaciones" o "Cursos".
+ *
+ * @param {Object} cert - Datos de la certificación.
+ * @returns {string} "certificacion" o "curso".
+ */
+function certGroupOf(cert) {
+    return CERT_TYPES.includes(cert.type) ? "certificacion" : "curso";
+}
+
+/**
+ * Cambia de pestaña y pinta sus insignias.
+ *
+ * @param {string} group - "certificacion" o "curso".
+ * @returns {void}
+ */
+function selectCertGroup(group) {
+    currentCertGroup = group;
+    certTabs.forEach(tab => {
+        tab.setAttribute("aria-selected", tab.dataset.group === group ? "true" : "false");
+    });
+    certGroupKeys = Object.keys(certificationsData)
+        .filter(certId => certGroupOf(certificationsData[certId]) === group);
+    if (!certDetail.hidden) {
+        closeCertification();
+    }
+    renderCertifications();
+}
+
+/**
+ * Pinta las insignias de la pestaña actual.
  *
  * @returns {void}
  */
 function renderCertifications() {
     certsGrid.innerHTML = "";
-    Object.entries(certificationsData).forEach(([certId, cert]) => {
+    certsGrid.classList.toggle("few", certGroupKeys.length <= 3);
+    certGroupKeys.forEach(certId => {
+        const cert = certificationsData[certId];
         const button = document.createElement("button");
         button.classList.add("cert-button");
         button.title = cert.name;
@@ -595,31 +644,61 @@ function renderCertifications() {
 }
 
 /**
- * Crea la insignia hexagonal de una certificación: usa su imagen
- * si existe o, si no, el color de quien la emite con una etiqueta.
+ * Crea el marco de una insignia: la imagen oficial dentro de un marco
+ * de madera y papel o, si no hay imagen, un hexágono con el color
+ * de quien la emite.
  *
  * @param {Object} cert - Datos de la certificación.
- * @param {HTMLElement} [badge] - Elemento a reutilizar.
+ * @param {HTMLElement} [frame] - Elemento a reutilizar.
  * @returns {HTMLElement}
  */
-function buildBadge(cert, badge = document.createElement("span")) {
-    badge.className = badge.classList.contains("cert-badge-large")
-        ? "cert-badge cert-badge-large"
-        : "cert-badge";
-    badge.innerHTML = "";
-    badge.style.setProperty("--badge-color", CERT_ISSUER_COLORS.get(cert.issuer) ?? "#1B2662");
+function buildBadge(cert, frame = document.createElement("span")) {
+    frame.classList.add("cert-frame");
+    frame.innerHTML = "";
     if (cert.badgeImage) {
         const image = document.createElement("img");
+        image.classList.add("cert-frame-image");
         image.src = cert.badgeImage;
         image.alt = "";
-        badge.appendChild(image);
-    } else {
-        const label = document.createElement("span");
-        label.classList.add("cert-badge-label");
-        label.textContent = cert.badgeLabel;
-        badge.appendChild(label);
+        frame.appendChild(image);
+        return frame;
     }
-    return badge;
+    const badge = document.createElement("span");
+    badge.classList.add("cert-badge");
+    badge.style.setProperty("--badge-color", CERT_ISSUER_COLORS.get(cert.issuer) ?? "#1B2662");
+    const label = document.createElement("span");
+    label.classList.add("cert-badge-label");
+    label.classList.toggle("long", cert.badgeLabel.length > 6);
+    label.textContent = cert.badgeLabel;
+    badge.appendChild(label);
+    frame.appendChild(badge);
+    return frame;
+}
+
+/**
+ * Convierte "31-05-2026" en "31 de mayo de 2026".
+ * Si la fecha viene en otro formato, la deja tal cual.
+ *
+ * @param {string} date - Fecha del JSON.
+ * @returns {string}
+ */
+function formatCertDate(date) {
+    const match = /^(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(date);
+    if (!match) {
+        return date;
+    }
+    const month = MONTHS[Number(match[2]) - 1];
+    return month ? `${Number(match[1])} de ${month} de ${match[3]}` : date;
+}
+
+/**
+ * Agrega https:// a un enlace que no lo tiene (ej. "sforce.co/verifycerts").
+ *
+ * @param {string} url - Enlace del JSON.
+ * @returns {string}
+ */
+function normalizeUrl(url) {
+    return /^https?:\/\//i.test(url) ? url : `https://${url}`;
 }
 
 /**
@@ -634,23 +713,52 @@ function openCertification(certId) {
     if (!cert) {
         return;
     }
+    currentCertIndex = certGroupKeys.indexOf(certId);
     buildBadge(cert, certDetailBadge);
     certDetailName.textContent = cert.name;
     certDetailIssuer.textContent = `${cert.type} · ${cert.issuer}`;
-    certDetailDate.textContent = cert.date ? `Obtenida: ${cert.date}` : "";
+    certDetailDate.textContent = cert.date ? `Obtenida: ${formatCertDate(cert.date)}` : "";
     certDetailDate.hidden = !cert.date;
     certDetailCode.textContent = cert.credentialId;
     certDetailCredential.hidden = !cert.credentialId;
     certDetailLink.hidden = !cert.verifyUrl;
     if (cert.verifyUrl) {
-        certDetailLink.href = cert.verifyUrl;
+        certDetailLink.href = normalizeUrl(cert.verifyUrl);
     } else {
         certDetailLink.removeAttribute("href");
     }
+    certCounter.textContent = `${currentCertIndex + 1}/${certGroupKeys.length}`;
+    const single = certGroupKeys.length <= 1;
+    certPrevious.hidden = single;
+    certNext.hidden = single;
+
+    const wasHidden = certDetail.hidden;
     certsGrid.hidden = true;
     certsHint.hidden = true;
     certDetail.hidden = false;
-    certDetailClose.focus();
+    certDetail.parentElement.classList.add("detail-open");
+    if (wasHidden) {
+        certDetailClose.focus();
+    }
+}
+
+/**
+ * Pasa a la certificación anterior o siguiente de la misma pestaña.
+ *
+ * @param {number} step - -1 para la anterior, 1 para la siguiente.
+ * @returns {void}
+ */
+function moveCertification(step) {
+    if (certGroupKeys.length <= 1) {
+        return;
+    }
+    const nextIndex =
+        (currentCertIndex + step + certGroupKeys.length) % certGroupKeys.length;
+    certDetail.classList.remove("sliding");
+    void certDetail.offsetWidth;
+    certDetail.classList.add("sliding");
+    openCertification(certGroupKeys[nextIndex]);
+    lastCertButton = certsGrid.children[nextIndex] ?? lastCertButton;
 }
 
 /**
@@ -660,11 +768,22 @@ function openCertification(certId) {
  */
 function closeCertification() {
     certDetail.hidden = true;
+    certDetail.parentElement.classList.remove("detail-open");
     certsGrid.hidden = false;
     certsHint.hidden = false;
-    if (lastCertButton) {
+    if (lastCertButton && document.body.contains(lastCertButton)) {
         lastCertButton.focus();
     }
 }
 
 certDetailClose.addEventListener("click", closeCertification);
+certPrevious.addEventListener("click", () => moveCertification(-1));
+certNext.addEventListener("click", () => moveCertification(1));
+certTabs.forEach(tab => {
+    tab.addEventListener("click", () => selectCertGroup(tab.dataset.group));
+});
+
+// Ada en su escritorio también abre la ayuda.
+adaDesk.addEventListener("click", () => {
+    document.getElementById("help-button")?.click();
+});

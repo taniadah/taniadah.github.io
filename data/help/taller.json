@@ -15,7 +15,7 @@
             "pose": "saludar",
             "target": null,
             "title": "¡Hola! Soy Ada",
-            "text": "Cuido el Taller de Tania's World. Aquí Tania guarda su experiencia, sus herramientas y cómo las ha usado. Te enseño cómo funciona todo en unos pasos."
+            "text": "Me levanté de mi escritorio para enseñarte el Taller de Tania's World. Aquí Tania guarda su experiencia, sus herramientas y sus certificaciones."
         },
         {
             "pose": "senalar",
@@ -44,8 +44,8 @@
         {
             "pose": "senalar",
             "target": ".workshop-certs",
-            "title": "Mis certificaciones",
-            "text": "Toca una insignia y su detalle se abre aquí mismo, en el tablero. Con la X vuelves a ver todas."
+            "title": "Certificaciones y cursos",
+            "text": "Elige entre certificaciones y cursos y toca una insignia: su detalle se abre aquí mismo y con las flechas pasas a la siguiente. Con la X vuelves a verlas todas."
         },
         {
             "pose": "senalar",
@@ -57,7 +57,7 @@
             "pose": "confirmar",
             "target": ".help-button",
             "title": "¡Listo para explorar!",
-            "text": "Si te pierdes, toca este botón cuando quieras y te vuelvo a explicar."
+            "text": "Regreso a mi escritorio. Si te pierdes, toca este botón o tócame a mí y te vuelvo a explicar."
         }
     ]
 }

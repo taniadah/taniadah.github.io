@@ -106,16 +106,23 @@
                 <h2 class="tools-title">Caja de herramientas</h2>
                 <div class="tools-grid" id="toolsGrid"></div>
             </div>
+            <button class="ada-desk" id="ada-desk" aria-label="Pregúntale a Ada cómo funciona el Taller" title="Pregúntale a Ada">
+                <img src="../../assets/images/TallerModule/Ada_Character/Sentada.png" class="ada-desk-image" alt="Ada trabajando en su escritorio">
+            </button>
             <div class="workshop-certs" id="workshop-certs">
                 <img src="../../assets/images/TallerModule/certs_board.png" class="certs-board" alt="">
-                <h2 class="certs-title">Mis certificaciones</h2>
+                <h2 class="certs-title">Certificaciones y cursos</h2>
                 <div class="certs-paper">
+                    <div class="certs-tabs" id="certs-tabs" role="tablist" aria-label="Tipo de logro">
+                        <button class="certs-tab" role="tab" data-group="certificacion" aria-selected="true">Certificaciones</button>
+                        <button class="certs-tab" role="tab" data-group="curso" aria-selected="false">Cursos</button>
+                    </div>
                     <div class="certs-grid" id="certs-grid"></div>
                     <p class="certs-hint" id="certs-hint">Selecciona una insignia para ver más detalles</p>
                     <div class="cert-detail" id="cert-detail" hidden>
                         <button class="cert-detail-close" id="cert-detail-close" aria-label="Cerrar detalle" title="Cerrar">×</button>
                         <div class="cert-detail-header">
-                            <span class="cert-badge cert-badge-large" id="cert-detail-badge"></span>
+                            <span class="cert-frame cert-frame-large" id="cert-detail-badge"></span>
                             <div>
                                 <h3 class="cert-detail-name" id="cert-detail-name"></h3>
                                 <p class="cert-detail-issuer" id="cert-detail-issuer"></p>
@@ -127,6 +134,11 @@
                             <p class="cert-detail-code" id="cert-detail-code"></p>
                         </div>
                         <a class="cert-detail-link" id="cert-detail-link" target="_blank" rel="noopener">Verificar credencial ↗</a>
+                        <div class="cert-detail-nav">
+                            <button class="cert-nav-button" id="cert-previous" aria-label="Anterior">‹</button>
+                            <span class="cert-counter" id="cert-counter"></span>
+                            <button class="cert-nav-button" id="cert-next" aria-label="Siguiente">›</button>
+                        </div>
                     </div>
                 </div>
             </div>

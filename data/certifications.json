@@ -8,7 +8,7 @@
         "date": "31-05-2026",
         "credentialId": "786288",
         "verifyUrl": "sforce.co/verifycerts",
-        "badgeImage": ""
+        "badgeImage": "../../assets/images/TallerModule/certsBadges/Salesforce Certified Agentforce Sales Foundations.png"
     },
     "salesforce-platformfound": {
         "name": "Platform foundations",
@@ -19,7 +19,7 @@
         "date": "31-05-2026",
         "credentialId": "7482395",
         "verifyUrl": "sforce.co/verifycerts",
-        "badgeImage": ""
+        "badgeImage": "../../assets/images/TallerModule/certsBadges/2025-03_Badge_SF-Certified_Platform-Foundations_High-Res.png"
     },
     "cisco-cybersecurity": {
         "name": "Introduction to Cybersecurity",
@@ -90,7 +90,7 @@
     "scrumstudy-sfc": {
         "name": "Fundamentos de SCRUM (SFC)",
         "issuer": "SCRUMstudy",
-        "type": "Certificación",
+        "type": "Curso",
         "badgeLabel": "Scrum",
         "caption": "Scrum",
         "date": "",

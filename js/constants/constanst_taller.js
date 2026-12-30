@@ -68,10 +68,18 @@ export const TOOL_CATEGORIES = new Map([
     ["technology", "Tecnología"],
 ]);
 
-/* Colores de cada insignia de certificación según quien la emite */
+/* Colores de cada insignia de curso según quien la emite (paleta cozy del Taller) */
 export const CERT_ISSUER_COLORS = new Map([
-    ["Cisco Networking Academy", "#1d6fa5"],
-    ["Santander", "#c8322b"],
-    ["Bedu", "#3b8a5a"],
-    ["SCRUMstudy", "#d6a84f"],
+    ["Cisco Networking Academy", "#2f4f7a"],
+    ["Santander", "#9a3b2e"],
+    ["Bedu", "#4c6b4a"],
+    ["SCRUMstudy", "#b7862f"],
 ]);
+
+/* Tipos que se muestran en la pestaña "Certificaciones"; el resto va en "Cursos" */
+export const CERT_TYPES = ["Certificado", "Certificación"];
+
+export const MONTHS = [
+    "enero", "febrero", "marzo", "abril", "mayo", "junio",
+    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+];

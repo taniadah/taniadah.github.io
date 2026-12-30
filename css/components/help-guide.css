@@ -113,6 +113,14 @@
 .help-guide.visible {
     opacity: 1;
 }
+/* La guía "se levanta" del escritorio al abrir la ayuda */
+.help-guide.visible .help-character {
+    animation: help-rise 0.55s ease 0.15s both;
+}
+@keyframes help-rise {
+    from { opacity: 0; transform: translateY(40px) scale(0.94); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
 
 /* El resaltado es un hueco: la sombra gigante oscurece todo lo demás */
 .help-spotlight {
@@ -256,4 +264,5 @@
 @media (prefers-reduced-motion: reduce) {
     .help-button-new { animation: none; }
     .help-guide, .help-spotlight, .help-companion { transition: none; }
+    .help-guide.visible .help-character { animation: none; }
 }
