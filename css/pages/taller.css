@@ -912,7 +912,7 @@ ZOOMING EXPERIENCE CONTENT
 ------------------------------ */
 .tools-pagination {
     position: absolute;
-    top: 86.6%;
+    top: 84%;
     left: 50%;
     transform: translateX(-50%);
     width: 17%;
@@ -1111,7 +1111,7 @@ ZOOMING EXPERIENCE CONTENT
 }
 .certs-title {
     position: absolute;
-    top: 3.2%;
+    top: 4.7%;
     left: 50%;
     transform: translateX(-50%);
     margin: 0;
